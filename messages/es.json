@@ -50,6 +50,46 @@
     "loading": "Cargando...",
     "home": {
       "welcome": "Bienvenido de nuevo, {name}"
+    },
+    "metrics": {
+      "subtitle": "Resumen de los últimos {days} días.",
+      "loading": "Cargando métricas...",
+      "error": "No se pudieron cargar las métricas. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "percent": "{value}%",
+      "hours": "{value} h",
+      "days": "{value} d",
+      "status": {
+        "title": "Issues por estado",
+        "open": "Abiertos",
+        "inProgress": "En progreso",
+        "closed": "Cerrados",
+        "completionRate": "Proporción cerrada"
+      },
+      "risk": {
+        "title": "Atención",
+        "urgent": "Urgentes abiertos",
+        "unassigned": "Sin responsable",
+        "stalled": "Estancados más de {days} días"
+      },
+      "flow": {
+        "title": "Últimos {days} días",
+        "created": "Creados",
+        "closed": "Cerrados",
+        "net": "Neto"
+      },
+      "timing": {
+        "title": "Tiempos",
+        "resolution": "Resolución media",
+        "inProgress": "Tiempo medio en progreso",
+        "backlog": "Antigüedad media del backlog",
+        "oldest": "Issue abierto más viejo"
+      },
+      "projects": {
+        "title": "Carga por proyecto",
+        "empty": "Todavía no hay issues",
+        "counts": "{open} de {total}"
+      }
     }
   },
   "projects": {

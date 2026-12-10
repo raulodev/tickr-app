@@ -50,6 +50,46 @@
     "loading": "Loading...",
     "home": {
       "welcome": "Welcome back, {name}"
+    },
+    "metrics": {
+      "subtitle": "Summary of the last {days} days.",
+      "loading": "Loading metrics...",
+      "error": "Could not load the metrics. Please try again.",
+      "retry": "Try again",
+      "percent": "{value}%",
+      "hours": "{value} h",
+      "days": "{value} d",
+      "status": {
+        "title": "Issues by status",
+        "open": "Open",
+        "inProgress": "In progress",
+        "closed": "Closed",
+        "completionRate": "Closed share"
+      },
+      "risk": {
+        "title": "Attention",
+        "urgent": "Urgent open",
+        "unassigned": "Without assignee",
+        "stalled": "Stalled over {days} days"
+      },
+      "flow": {
+        "title": "Last {days} days",
+        "created": "Created",
+        "closed": "Closed",
+        "net": "Net"
+      },
+      "timing": {
+        "title": "Times",
+        "resolution": "Avg. resolution",
+        "inProgress": "Avg. in progress",
+        "backlog": "Avg. backlog age",
+        "oldest": "Oldest open"
+      },
+      "projects": {
+        "title": "Load by project",
+        "empty": "No issues yet",
+        "counts": "{open} of {total}"
+      }
     }
   },
   "projects": {
