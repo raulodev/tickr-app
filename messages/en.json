@@ -158,11 +158,13 @@
       "searchPlaceholder": "Search by title or key",
       "status": "Filter by status",
       "priority": "Filter by priority",
+      "label": "Filter by label",
       "all": "All"
     },
     "columns": {
       "key": "Key",
       "title": "Title",
+      "labels": "Labels",
       "status": "Status",
       "priority": "Priority",
       "createdAt": "Created",
@@ -178,6 +180,17 @@
       "MEDIUM": "Medium",
       "HIGH": "High",
       "URGENT": "Urgent"
+    },
+    "labels": {
+      "BUG": "Bug",
+      "FEATURE": "Feature",
+      "DOCUMENTATION": "Documentation",
+      "ENHANCEMENT": "Enhancement",
+      "QUESTION": "Question",
+      "DESIGN": "Design",
+      "PERFORMANCE": "Performance",
+      "SECURITY": "Security",
+      "CHORE": "Chore"
     },
     "edit": {
       "action": "Edit issue {key}"
@@ -220,6 +233,8 @@
       "status": "Status",
       "assignee": "Assignee",
       "assigneePlaceholder": "Select a member",
+    "labels": "Labels",
+    "labelsPlaceholder": "Select labels",
       "cancel": "Cancel",
       "submit": "Create issue",
       "success": "Issue {key} created",
@@ -291,7 +306,8 @@
         "CREATED": "Created",
         "STATUS_CHANGED": "Status changed",
         "PRIORITY_CHANGED": "Priority changed",
-        "ASSIGNEE_CHANGED": "Assignee changed"
+        "ASSIGNEE_CHANGED": "Assignee changed",
+    "LABELS_CHANGED": "Labels changed"
       },
       "pagination": {
         "label": "History pagination"

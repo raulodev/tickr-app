@@ -4,6 +4,7 @@
  * Tickr
  * OpenAPI spec version: 1.0
  */
+import type { IssueLabel } from './issueLabel';
 
 export type IssueControllerListParams = {
   page: number;
@@ -15,6 +16,7 @@ export type IssueControllerListParams = {
   priority?: string | null;
   /** @nullable */
   assigneeId?: string | null;
+  label?: IssueLabel | null;
   /** @nullable */
   q?: string | null;
 };

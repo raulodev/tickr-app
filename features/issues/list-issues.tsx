@@ -34,9 +34,14 @@ import {
 import { IssueCommentsDialog } from "@/features/issues/comment-dialog";
 import { DeleteIssueDialog } from "@/features/issues/delete-issue-dialog";
 import { IssueDialog } from "@/features/issues/issue-dialog";
+import {
+  ISSUE_LABELS,
+  IssueLabelBadge,
+} from "@/features/issues/issue-label-badge";
 import { IssueHistoryDialog } from "@/features/issues/issue-history-dialog";
 import { useIssueControllerList } from "@/generated/api";
 import {
+  IssueLabel,
   IssueListItemDto,
   IssuePriority,
   IssueStatus,
@@ -72,7 +77,7 @@ const PRIORITY_LABELS: Record<IssuePriority, string> = {
   [IssuePriority.URGENT]: "priority.URGENT",
 };
 
-const columns = 6;
+const columns = 7;
 
 /** Valor del selector cuando no hay filtro aplicado. */
 const ALL = "all";
@@ -94,6 +99,7 @@ export function ListIssues({ projectId }: Props) {
   const q = searchParams.get("q") ?? "";
   const status = searchParams.get("status") ?? "";
   const priority = searchParams.get("priority") ?? "";
+  const label = searchParams.get("label") ?? "";
   const [search, setSearch] = useState(q);
   const [prevQ, setPrevQ] = useState(q);
 
@@ -153,6 +159,9 @@ export function ListIssues({ projectId }: Props) {
     q: q || undefined,
     status: status || undefined,
     priority: priority || undefined,
+    label: ISSUE_LABELS.some((item) => item === label)
+      ? (label as IssueLabel)
+      : undefined,
   });
 
   const statusItems = [
@@ -170,11 +179,22 @@ export function ListIssues({ projectId }: Props) {
     { value: IssuePriority.URGENT, label: t("priority.URGENT") },
   ];
 
+  const labelItems = [
+    { value: ALL, label: t("filters.all") },
+    ...ISSUE_LABELS.map((item) => ({
+      value: item,
+      label: t(`labels.${item}`),
+    })),
+  ];
+
   const statusValue = statusItems.some((item) => item.value === status)
     ? status
     : ALL;
   const priorityValue = priorityItems.some((item) => item.value === priority)
     ? priority
+    : ALL;
+  const labelValue = labelItems.some((item) => item.value === label)
+    ? label
     : ALL;
 
   const issues = data?.data ?? [];
@@ -241,6 +261,27 @@ export function ListIssues({ projectId }: Props) {
             ))}
           </SelectContent>
         </Select>
+
+        <Select
+          items={labelItems}
+          value={labelValue}
+          onValueChange={(value) => {
+            if (value) {
+              updateFilters({ label: value === ALL ? "" : value });
+            }
+          }}
+        >
+          <SelectTrigger aria-label={t("filters.label")}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {labelItems.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <Table>
@@ -248,6 +289,7 @@ export function ListIssues({ projectId }: Props) {
           <TableRow>
             <TableHead>{t("columns.key")}</TableHead>
             <TableHead>{t("columns.title")}</TableHead>
+            <TableHead>{t("columns.labels")}</TableHead>
             <TableHead>{t("columns.status")}</TableHead>
             <TableHead>{t("columns.priority")}</TableHead>
             <TableHead className="text-right">
@@ -292,6 +334,15 @@ export function ListIssues({ projectId }: Props) {
                 </TableCell>
                 <TableCell className="font-medium whitespace-normal">
                   {issue.title}
+                </TableCell>
+                <TableCell className="whitespace-normal">
+                  {issue.labels.length > 0 && (
+                    <span className="flex flex-wrap gap-1">
+                      {issue.labels.map((label) => (
+                        <IssueLabelBadge key={label} label={label} />
+                      ))}
+                    </span>
+                  )}
                 </TableCell>
                 <TableCell>
                   <span

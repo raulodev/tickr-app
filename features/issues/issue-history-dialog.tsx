@@ -35,6 +35,7 @@ import {
 import {
   IssueEventResponseDto,
   IssueEventType,
+  IssueLabel,
   IssuePriority,
   IssueResponseDto,
   IssueStatus,
@@ -48,6 +49,19 @@ const EVENT_LABELS: Record<IssueEventType, string> = {
   [IssueEventType.STATUS_CHANGED]: "history.event.STATUS_CHANGED",
   [IssueEventType.PRIORITY_CHANGED]: "history.event.PRIORITY_CHANGED",
   [IssueEventType.ASSIGNEE_CHANGED]: "history.event.ASSIGNEE_CHANGED",
+  [IssueEventType.LABELS_CHANGED]: "history.event.LABELS_CHANGED",
+};
+
+const LABEL_LABELS: Record<IssueLabel, string> = {
+  [IssueLabel.BUG]: "labels.BUG",
+  [IssueLabel.FEATURE]: "labels.FEATURE",
+  [IssueLabel.DOCUMENTATION]: "labels.DOCUMENTATION",
+  [IssueLabel.ENHANCEMENT]: "labels.ENHANCEMENT",
+  [IssueLabel.QUESTION]: "labels.QUESTION",
+  [IssueLabel.DESIGN]: "labels.DESIGN",
+  [IssueLabel.PERFORMANCE]: "labels.PERFORMANCE",
+  [IssueLabel.SECURITY]: "labels.SECURITY",
+  [IssueLabel.CHORE]: "labels.CHORE",
 };
 
 const STATUS_LABELS: Record<IssueStatus, string> = {
@@ -115,6 +129,15 @@ export function IssueHistoryDialog({ open, onOpenChange, issue }: Props) {
 
     if (event.type === IssueEventType.ASSIGNEE_CHANGED) {
       return memberNames.get(value) ?? value;
+    }
+
+    if (event.type === IssueEventType.LABELS_CHANGED) {
+      return value
+        .split(",")
+        .map((label) =>
+          label in LABEL_LABELS ? t(LABEL_LABELS[label as IssueLabel]) : label,
+        )
+        .join(", ");
     }
 
     return value;

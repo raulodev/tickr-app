@@ -4,11 +4,13 @@
  * Tickr
  * OpenAPI spec version: 1.0
  */
+import type { IssueLabel } from './issueLabel';
 
 export interface CreateIssueDto {
   projectId: string;
   title: string;
   description: string;
   priority: string;
+  labels?: IssueLabel[];
   assigneeId: string;
 }

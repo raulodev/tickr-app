@@ -158,11 +158,13 @@
       "searchPlaceholder": "Buscar por título o clave",
       "status": "Filtrar por estado",
       "priority": "Filtrar por prioridad",
+      "label": "Filtrar por etiqueta",
       "all": "Todos"
     },
     "columns": {
       "key": "Clave",
       "title": "Título",
+      "labels": "Etiquetas",
       "status": "Estado",
       "priority": "Prioridad",
       "createdAt": "Creado",
@@ -178,6 +180,17 @@
       "MEDIUM": "Media",
       "HIGH": "Alta",
       "URGENT": "Urgente"
+    },
+    "labels": {
+      "BUG": "Error",
+      "FEATURE": "Funcionalidad",
+      "DOCUMENTATION": "Documentación",
+      "ENHANCEMENT": "Mejora",
+      "QUESTION": "Pregunta",
+      "DESIGN": "Diseño",
+      "PERFORMANCE": "Rendimiento",
+      "SECURITY": "Seguridad",
+      "CHORE": "Mantenimiento"
     },
     "edit": {
       "action": "Editar el issue {key}"
@@ -220,6 +233,8 @@
       "status": "Estado",
       "assignee": "Responsable",
       "assigneePlaceholder": "Selecciona un miembro",
+    "labels": "Etiquetas",
+    "labelsPlaceholder": "Selecciona etiquetas",
       "cancel": "Cancelar",
       "submit": "Crear issue",
       "success": "Issue {key} creado",
@@ -291,7 +306,8 @@
         "CREATED": "Creado",
         "STATUS_CHANGED": "Estado cambiado",
         "PRIORITY_CHANGED": "Prioridad cambiada",
-        "ASSIGNEE_CHANGED": "Responsable cambiado"
+        "ASSIGNEE_CHANGED": "Responsable cambiado",
+    "LABELS_CHANGED": "Etiquetas cambiadas"
       },
       "pagination": {
         "label": "Paginación del historial"

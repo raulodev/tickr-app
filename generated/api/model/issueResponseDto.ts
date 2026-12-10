@@ -4,6 +4,7 @@
  * Tickr
  * OpenAPI spec version: 1.0
  */
+import type { IssueLabel } from './issueLabel';
 import type { IssuePriority } from './issuePriority';
 import type { IssueStatus } from './issueStatus';
 
@@ -18,6 +19,7 @@ export interface IssueResponseDto {
   description: string | null;
   status: IssueStatus;
   priority: IssuePriority;
+  labels: IssueLabel[];
   reporterId: string;
   /** @nullable */
   assigneeId: string | null;

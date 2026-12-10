@@ -4,6 +4,7 @@
  * Tickr
  * OpenAPI spec version: 1.0
  */
+import type { IssueLabel } from './issueLabel';
 import type { UpdateIssueDtoAssigneeId } from './updateIssueDtoAssigneeId';
 import type { UpdateIssueDtoDescription } from './updateIssueDtoDescription';
 
@@ -12,5 +13,6 @@ export interface UpdateIssueDto {
   description: UpdateIssueDtoDescription;
   status: string;
   priority: string;
+  labels?: IssueLabel[];
   assigneeId: UpdateIssueDtoAssigneeId;
 }

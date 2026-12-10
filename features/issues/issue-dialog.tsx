@@ -4,12 +4,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { DialogRootChangeEventDetails } from "@base-ui/react/dialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -20,6 +27,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { IssueDescriptionEditor } from "@/features/issues/issue-description-editor";
+import {
+  ISSUE_LABELS,
+  IssueLabelBadge,
+} from "@/features/issues/issue-label-badge";
 import {
   Select,
   SelectContent,
@@ -40,6 +51,7 @@ import {
 } from "@/generated/api";
 import {
   ApiErrorResponseDto,
+  IssueLabel,
   IssuePriority,
   IssueResponseDto,
   IssueStatus,
@@ -62,6 +74,19 @@ const schema = z.object({
     IssuePriority.HIGH,
     IssuePriority.URGENT,
   ]),
+  labels: z.array(
+    z.enum([
+      IssueLabel.BUG,
+      IssueLabel.FEATURE,
+      IssueLabel.DOCUMENTATION,
+      IssueLabel.ENHANCEMENT,
+      IssueLabel.QUESTION,
+      IssueLabel.DESIGN,
+      IssueLabel.PERFORMANCE,
+      IssueLabel.SECURITY,
+      IssueLabel.CHORE,
+    ]),
+  ),
   assigneeId: z.string().min(1),
 });
 
@@ -107,6 +132,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
       description: "",
       status: IssueStatus.OPEN,
       priority: IssuePriority.MEDIUM,
+      labels: [],
       assigneeId: "",
     },
   });
@@ -127,6 +153,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
             description: detail.description ?? "",
             status: detail.status,
             priority: detail.priority,
+            labels: detail.labels,
             assigneeId: detail.assigneeId ?? defaultAssigneeId,
           }
         : {
@@ -134,6 +161,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
             description: "",
             status: IssueStatus.OPEN,
             priority: IssuePriority.MEDIUM,
+            labels: [],
             assigneeId: defaultAssigneeId,
           },
     );
@@ -167,6 +195,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
         description: "",
         status: IssueStatus.OPEN,
         priority: IssuePriority.MEDIUM,
+        labels: [],
         assigneeId: defaultAssigneeId,
       });
     }
@@ -184,6 +213,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
           description: values.description,
           status: values.status,
           priority: values.priority,
+          labels: values.labels,
           assigneeId: values.assigneeId,
         } as unknown as UpdateIssueDto;
 
@@ -212,6 +242,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
           title: values.title,
           description: values.description,
           priority: values.priority,
+          labels: values.labels,
           assigneeId: values.assigneeId,
         },
       });
@@ -422,6 +453,64 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
                 </p>
               )}
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <p
+              id="issue-labels-label"
+              className="text-sm text-muted-foreground"
+            >
+              {t("dialog.labels")}
+            </p>
+            <Controller
+              control={control}
+              name="labels"
+              render={({ field }) => (
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-auto min-h-9 w-full justify-between font-normal"
+                        aria-labelledby="issue-labels-label"
+                        disabled={isPending || (isEditing && isLoadingDetail)}
+                      />
+                    }
+                  >
+                    {field.value.length > 0 ? (
+                      <span className="flex flex-wrap gap-1">
+                        {field.value.map((label) => (
+                          <IssueLabelBadge key={label} label={label} />
+                        ))}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">
+                        {t("dialog.labelsPlaceholder")}
+                      </span>
+                    )}
+                    <ChevronDown className="size-4 opacity-50" aria-hidden />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-(--anchor-width)">
+                    {ISSUE_LABELS.map((label) => (
+                      <DropdownMenuCheckboxItem
+                        key={label}
+                        checked={field.value.includes(label)}
+                        onCheckedChange={(checked) => {
+                          field.onChange(
+                            checked
+                              ? [...field.value, label]
+                              : field.value.filter((value) => value !== label),
+                          );
+                        }}
+                      >
+                        <IssueLabelBadge label={label} />
+                      </DropdownMenuCheckboxItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            />
           </div>
 
           <DialogFooter>
