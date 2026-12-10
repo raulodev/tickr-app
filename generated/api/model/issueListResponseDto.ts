@@ -4,10 +4,10 @@
  * Tickr
  * OpenAPI spec version: 1.0
  */
-import type { IssueResponseDto } from './issueResponseDto';
+import type { IssueListItemDto } from './issueListItemDto';
 import type { PaginationMetaDto } from './paginationMetaDto';
 
 export interface IssueListResponseDto {
-  data: IssueResponseDto[];
+  data: IssueListItemDto[];
   meta: PaginationMetaDto;
 }

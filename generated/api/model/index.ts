@@ -34,6 +34,7 @@ export * from './issueEventActorResponseDto';
 export * from './issueEventResponseDto';
 export * from './issueEventType';
 export * from './issueHistoryResponseDto';
+export * from './issueListItemDto';
 export * from './issueListResponseDto';
 export * from './issuePriority';
 export * from './issueResponseDto';

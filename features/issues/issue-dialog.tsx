@@ -19,6 +19,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { IssueDescriptionEditor } from "@/features/issues/issue-description-editor";
 import {
   Select,
   SelectContent,
@@ -27,13 +28,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
-import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import {
   getIssueControllerListQueryKey,
   getProjectControllerListQueryKey,
   getIssueControllerHistoryQueryKey,
   useIssueControllerCreate,
+  useIssueControllerFindOne,
   useIssueControllerUpdate,
   useTenantControllerListMembers,
 } from "@/generated/api";
@@ -74,7 +75,7 @@ interface Props {
   ) => void;
   projectId: string;
   /** Si se recibe un issue, el diálogo lo actualiza en lugar de crear uno. */
-  issue?: IssueResponseDto;
+  issue?: Pick<IssueResponseDto, "id" | "key">;
 }
 
 export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
@@ -88,6 +89,11 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
     useIssueControllerUpdate();
   const isEditing = Boolean(issue?.id);
   const isPending = isEditing ? isUpdating : isCreating;
+  // La lista no trae la descripción: se carga el issue completo al editar.
+  const { data: detail, isPending: isLoadingDetail } =
+    useIssueControllerFindOne(issue?.id ?? "", {
+      query: { enabled: open && isEditing },
+    });
   const {
     register,
     control,
@@ -112,15 +118,16 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
   // backend exige un responsable.
   useEffect(() => {
     if (!open) return;
+    if (isEditing && !detail) return;
 
     reset(
-      issue
+      detail
         ? {
-            title: issue.title,
-            description: issue.description ?? "",
-            status: issue.status,
-            priority: issue.priority,
-            assigneeId: issue.assigneeId ?? defaultAssigneeId,
+            title: detail.title,
+            description: detail.description ?? "",
+            status: detail.status,
+            priority: detail.priority,
+            assigneeId: detail.assigneeId ?? defaultAssigneeId,
           }
         : {
             title: "",
@@ -130,7 +137,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
             assigneeId: defaultAssigneeId,
           },
     );
-  }, [open, issue, defaultAssigneeId, reset]);
+  }, [open, detail, isEditing, defaultAssigneeId, reset]);
 
   const statusItems = [
     { value: IssueStatus.OPEN, label: t("status.OPEN") },
@@ -240,7 +247,7 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-md max-h-[80vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-2xl max-h-[80vh] overflow-y-auto">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <DialogHeader>
             <DialogTitle>
@@ -275,12 +282,16 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
           </div>
 
           <div className="space-y-2">
-            <Textarea
-              id="issue-description"
-              rows={4}
-              placeholder={t("dialog.descriptionPlaceholder")}
-              disabled={isPending}
-              {...register("description")}
+            <Controller
+              control={control}
+              name="description"
+              render={({ field }) => (
+                <IssueDescriptionEditor
+                  value={field.value}
+                  onChange={field.onChange}
+                  disabled={isPending || (isEditing && isLoadingDetail)}
+                />
+              )}
             />
           </div>
 
@@ -422,7 +433,12 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
             >
               {t("dialog.cancel")}
             </Button>
-            <Button type="submit" disabled={isSubmitting || isPending}>
+            <Button
+              type="submit"
+              disabled={
+                isSubmitting || isPending || (isEditing && isLoadingDetail)
+              }
+            >
               {t(isEditing ? "dialog.edit.submit" : "dialog.submit")}
               {isPending && <Spinner data-icon="inline-start" />}
             </Button>

@@ -37,8 +37,8 @@ import { IssueDialog } from "@/features/issues/issue-dialog";
 import { IssueHistoryDialog } from "@/features/issues/issue-history-dialog";
 import { useIssueControllerList } from "@/generated/api";
 import {
+  IssueListItemDto,
   IssuePriority,
-  IssueResponseDto,
   IssueStatus,
 } from "@/generated/api/model";
 import { PAGE_SIZE } from "@/lib/constants";
@@ -102,14 +102,14 @@ export function ListIssues({ projectId }: Props) {
     setPrevQ(q);
     setSearch(q);
   }
-  const [editedIssue, setEditedIssue] = useState<IssueResponseDto | null>(null);
-  const [deletedIssue, setDeletedIssue] = useState<IssueResponseDto | null>(
+  const [editedIssue, setEditedIssue] = useState<IssueListItemDto | null>(null);
+  const [deletedIssue, setDeletedIssue] = useState<IssueListItemDto | null>(
     null,
   );
-  const [historyIssue, setHistoryIssue] = useState<IssueResponseDto | null>(
+  const [historyIssue, setHistoryIssue] = useState<IssueListItemDto | null>(
     null,
   );
-  const [commentsIssue, setCommentsIssue] = useState<IssueResponseDto | null>(
+  const [commentsIssue, setCommentsIssue] = useState<IssueListItemDto | null>(
     null,
   );
   const updateFilters = useCallback(
@@ -427,6 +427,7 @@ export function ListIssues({ projectId }: Props) {
       )}
 
       <IssueDialog
+        key={editedIssue?.id ?? "new"}
         projectId={projectId}
         issue={editedIssue ?? undefined}
         open={editedIssue !== null}

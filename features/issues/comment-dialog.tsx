@@ -59,7 +59,7 @@ interface Props {
     open: boolean,
     eventDetails?: DialogRootChangeEventDetails,
   ) => void;
-  issue: IssueResponseDto;
+  issue: Pick<IssueResponseDto, "id" | "key">;
 }
 
 export function IssueCommentsDialog({ open, onOpenChange, issue }: Props) {
