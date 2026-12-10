@@ -153,6 +153,13 @@
     "loading": "Loading issues...",
     "error": "Could not load the issues. Please try again.",
     "empty": "No issues yet",
+    "filters": {
+      "search": "Search issues",
+      "searchPlaceholder": "Search by title or key",
+      "status": "Filter by status",
+      "priority": "Filter by priority",
+      "all": "All"
+    },
     "columns": {
       "key": "Key",
       "title": "Title",

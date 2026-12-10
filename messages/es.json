@@ -153,6 +153,13 @@
     "loading": "Cargando issues...",
     "error": "No se pudieron cargar los issues. Inténtalo de nuevo.",
     "empty": "Todavía no hay issues",
+    "filters": {
+      "search": "Buscar issues",
+      "searchPlaceholder": "Buscar por título o clave",
+      "status": "Filtrar por estado",
+      "priority": "Filtrar por prioridad",
+      "all": "Todos"
+    },
     "columns": {
       "key": "Clave",
       "title": "Título",

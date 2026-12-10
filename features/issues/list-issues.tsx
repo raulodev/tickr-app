@@ -1,10 +1,19 @@
 "use client";
 
-import { History, MessageSquare, Pencil, Trash2 } from "lucide-react";
+import { History, MessageSquare, Pencil, Search, Trash2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Pagination,
   PaginationContent,
@@ -65,6 +74,10 @@ const PRIORITY_LABELS: Record<IssuePriority, string> = {
 
 const columns = 6;
 
+/** Valor del selector cuando no hay filtro aplicado. */
+const ALL = "all";
+const SEARCH_DELAY = 300;
+
 interface Props {
   projectId: string;
 }
@@ -72,7 +85,23 @@ interface Props {
 export function ListIssues({ projectId }: Props) {
   const t = useTranslations("issues");
   const format = useFormatter();
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [page, setPage] = useState(1);
+
+  // La URL es la fuente de verdad de la búsqueda y los filtros.
+  const q = searchParams.get("q") ?? "";
+  const status = searchParams.get("status") ?? "";
+  const priority = searchParams.get("priority") ?? "";
+  const [search, setSearch] = useState(q);
+  const [prevQ, setPrevQ] = useState(q);
+
+  // Si la URL cambia por navegación, el input se ajusta durante el render.
+  if (q !== prevQ) {
+    setPrevQ(q);
+    setSearch(q);
+  }
   const [editedIssue, setEditedIssue] = useState<IssueResponseDto | null>(null);
   const [deletedIssue, setDeletedIssue] = useState<IssueResponseDto | null>(
     null,
@@ -83,11 +112,70 @@ export function ListIssues({ projectId }: Props) {
   const [commentsIssue, setCommentsIssue] = useState<IssueResponseDto | null>(
     null,
   );
+  const updateFilters = useCallback(
+    (changes: Record<string, string>) => {
+      const params = new URLSearchParams(searchParams.toString());
+
+      for (const [key, value] of Object.entries(changes)) {
+        if (value) {
+          params.set(key, value);
+        } else {
+          params.delete(key);
+        }
+      }
+
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      });
+      setPage(1);
+    },
+    [pathname, router, searchParams],
+  );
+
+  // Espera a que el usuario deje de escribir para actualizar la URL.
+  useEffect(() => {
+    const value = search.trim();
+
+    if (value === q) return;
+
+    const timer = setTimeout(() => {
+      updateFilters({ q: value });
+    }, SEARCH_DELAY);
+
+    return () => clearTimeout(timer);
+  }, [search, q, updateFilters]);
+
   const { data, isPending, isError } = useIssueControllerList({
     page,
     limit: PAGE_SIZE,
     projectId,
+    q: q || undefined,
+    status: status || undefined,
+    priority: priority || undefined,
   });
+
+  const statusItems = [
+    { value: ALL, label: t("filters.all") },
+    { value: IssueStatus.OPEN, label: t("status.OPEN") },
+    { value: IssueStatus.IN_PROGRESS, label: t("status.IN_PROGRESS") },
+    { value: IssueStatus.CLOSED, label: t("status.CLOSED") },
+  ];
+
+  const priorityItems = [
+    { value: ALL, label: t("filters.all") },
+    { value: IssuePriority.LOW, label: t("priority.LOW") },
+    { value: IssuePriority.MEDIUM, label: t("priority.MEDIUM") },
+    { value: IssuePriority.HIGH, label: t("priority.HIGH") },
+    { value: IssuePriority.URGENT, label: t("priority.URGENT") },
+  ];
+
+  const statusValue = statusItems.some((item) => item.value === status)
+    ? status
+    : ALL;
+  const priorityValue = priorityItems.some((item) => item.value === priority)
+    ? priority
+    : ALL;
 
   const issues = data?.data ?? [];
   const meta = data?.meta;
@@ -95,6 +183,66 @@ export function ListIssues({ projectId }: Props) {
 
   return (
     <>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-48 flex-1">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
+          <Input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t("filters.searchPlaceholder")}
+            aria-label={t("filters.search")}
+            autoComplete="off"
+            className="pl-8"
+          />
+        </div>
+
+        <Select
+          items={statusItems}
+          value={statusValue}
+          onValueChange={(value) => {
+            if (value) {
+              updateFilters({ status: value === ALL ? "" : value });
+            }
+          }}
+        >
+          <SelectTrigger aria-label={t("filters.status")}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {statusItems.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select
+          items={priorityItems}
+          value={priorityValue}
+          onValueChange={(value) => {
+            if (value) {
+              updateFilters({ priority: value === ALL ? "" : value });
+            }
+          }}
+        >
+          <SelectTrigger aria-label={t("filters.priority")}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {priorityItems.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
       <Table>
         <TableHeader>
           <TableRow>

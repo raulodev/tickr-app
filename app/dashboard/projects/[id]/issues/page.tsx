@@ -4,7 +4,7 @@ import { ArrowLeft, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { IssueDialog } from "@/features/issues/issue-dialog";
@@ -38,7 +38,9 @@ export default function ProjectIssues() {
         </Button>
       </div>
 
-      <ListIssues projectId={id} />
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+        <ListIssues projectId={id} />
+      </Suspense>
 
       <IssueDialog
         projectId={id}
