@@ -45,7 +45,9 @@ export function IssueCardView({ issue, overlay }: ViewProps) {
         </span>
       </div>
 
-      <p className="mt-1 font-medium whitespace-normal">{issue.title}</p>
+      <p className="mt-1 font-medium whitespace-normal break-all">
+        {issue.title}
+      </p>
 
       <p className="mt-2 truncate text-xs text-muted-foreground">
         {issue.assignee
