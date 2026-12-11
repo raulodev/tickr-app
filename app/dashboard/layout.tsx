@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <main className="w-full p-4">
+      <main className="w-full p-4 overflow-auto">
         <NavigationMenu className="w-full max-w-none mb-4">
           <NavigationMenuList className="gap-2">
             <NavigationMenuItem>

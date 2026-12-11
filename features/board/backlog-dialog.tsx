@@ -10,6 +10,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -70,7 +71,7 @@ export function BacklogDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[80vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-xl max-h-[80vh]">
         <DialogHeader>
           <DialogTitle>{t("backlog.title")}</DialogTitle>
           <DialogDescription>{t("backlog.description")}</DialogDescription>
@@ -89,7 +90,7 @@ export function BacklogDialog({
                   <p className="font-mono text-xs text-muted-foreground">
                     {issue.key}
                   </p>
-                  <p className="truncate text-sm">{issue.title}</p>
+                  <p className="text-sm break-all">{issue.title}</p>
                 </div>
                 <Button
                   type="button"
@@ -97,7 +98,7 @@ export function BacklogDialog({
                   variant="outline"
                   aria-label={t("backlog.addAction", { key: issue.key })}
                   disabled={isPending}
-                  onClick={() => void onAdd(issue)}
+                  onClick={() => onAdd(issue)}
                 >
                   <Plus aria-hidden />
                   {t("backlog.add")}
@@ -107,7 +108,7 @@ export function BacklogDialog({
           </ul>
         )}
 
-        <div className="flex justify-end">
+        <DialogFooter>
           <Button
             type="button"
             variant="outline"
@@ -115,7 +116,7 @@ export function BacklogDialog({
           >
             {t("backlog.close")}
           </Button>
-        </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
