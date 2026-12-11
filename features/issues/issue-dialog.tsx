@@ -44,6 +44,7 @@ import {
   getIssueControllerListQueryKey,
   getProjectControllerListQueryKey,
   getIssueControllerHistoryQueryKey,
+  getIssueControllerFindOneQueryKey,
   useIssueControllerCreate,
   useIssueControllerFindOne,
   useIssueControllerUpdate,
@@ -224,6 +225,10 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
         toast.add({
           type: "success",
           description: t("dialog.edit.success", { key: updated.key }),
+        });
+
+        queryClient.invalidateQueries({
+          queryKey: getIssueControllerFindOneQueryKey(issue.id),
         });
 
         queryClient.invalidateQueries({
