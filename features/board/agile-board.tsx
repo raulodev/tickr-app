@@ -28,6 +28,7 @@ import { StartSprintDialog } from "@/features/board/start-sprint-dialog";
 import { IssueDialog } from "@/features/issues/issue-dialog";
 import {
   getBoardControllerGetBoardQueryKey,
+  getIssueControllerListQueryKey,
   useBoardControllerGetBoard,
   useBoardControllerMoveIssue,
 } from "@/generated/api";
@@ -182,6 +183,10 @@ export function AgileBoard({ projectId }: Props) {
       {
         onSuccess: (board) => {
           queryClient.setQueryData(queryKey, board);
+
+          queryClient.invalidateQueries({
+            queryKey: getIssueControllerListQueryKey(),
+          });
         },
         onError: (error) => {
           queryClient.setQueryData(queryKey, snapshot);
@@ -243,7 +248,13 @@ export function AgileBoard({ projectId }: Props) {
 
         <span
           role="status"
-          title={wip.atLimit ? t("wip.at") : wip.nearLimit ? t("wip.near") : undefined}
+          title={
+            wip.atLimit
+              ? t("wip.at")
+              : wip.nearLimit
+                ? t("wip.near")
+                : undefined
+          }
           className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ${
             wip.atLimit
               ? "bg-destructive/15 text-destructive"
