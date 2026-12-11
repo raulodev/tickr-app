@@ -45,6 +45,7 @@ import {
   getProjectControllerListQueryKey,
   getIssueControllerHistoryQueryKey,
   getIssueControllerFindOneQueryKey,
+  getBoardControllerGetBoardQueryKey,
   useIssueControllerCreate,
   useIssueControllerFindOne,
   useIssueControllerUpdate,
@@ -239,6 +240,10 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
           queryKey: getIssueControllerHistoryQueryKey(issue.id),
         });
 
+        queryClient.invalidateQueries({
+          queryKey: getBoardControllerGetBoardQueryKey(projectId),
+        });
+
         handleOpenChange(false);
         return;
       }
@@ -264,6 +269,10 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
       });
       queryClient.invalidateQueries({
         queryKey: getProjectControllerListQueryKey(),
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: getBoardControllerGetBoardQueryKey(projectId),
       });
 
       handleOpenChange(false);
