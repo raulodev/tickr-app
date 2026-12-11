@@ -12,4 +12,5 @@ export interface MetricsAssigneeWorkloadDto {
   email: string;
   open: number;
   inProgress: number;
+  toVerify: number;
 }

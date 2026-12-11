@@ -66,7 +66,8 @@ const schema = z.object({
   status: z.enum([
     IssueStatus.OPEN,
     IssueStatus.IN_PROGRESS,
-    IssueStatus.CLOSED,
+    IssueStatus.TO_VERIFY,
+    IssueStatus.DONE,
   ]),
   priority: z.enum([
     IssuePriority.LOW,
@@ -170,7 +171,8 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
   const statusItems = [
     { value: IssueStatus.OPEN, label: t("status.OPEN") },
     { value: IssueStatus.IN_PROGRESS, label: t("status.IN_PROGRESS") },
-    { value: IssueStatus.CLOSED, label: t("status.CLOSED") },
+    { value: IssueStatus.TO_VERIFY, label: t("status.TO_VERIFY") },
+    { value: IssueStatus.DONE, label: t("status.DONE") },
   ];
 
   const priorityItems = [

@@ -11,5 +11,6 @@ export type IssueStatus = typeof IssueStatus[keyof typeof IssueStatus];
 export const IssueStatus = {
   OPEN: 'OPEN',
   IN_PROGRESS: 'IN_PROGRESS',
-  CLOSED: 'CLOSED',
+  TO_VERIFY: 'TO_VERIFY',
+  DONE: 'DONE',
 } as const;

@@ -67,7 +67,8 @@ const LABEL_LABELS: Record<IssueLabel, string> = {
 const STATUS_LABELS: Record<IssueStatus, string> = {
   [IssueStatus.OPEN]: "status.OPEN",
   [IssueStatus.IN_PROGRESS]: "status.IN_PROGRESS",
-  [IssueStatus.CLOSED]: "status.CLOSED",
+  [IssueStatus.TO_VERIFY]: "status.TO_VERIFY",
+  [IssueStatus.DONE]: "status.DONE",
 };
 
 const PRIORITY_LABELS: Record<IssuePriority, string> = {
@@ -116,6 +117,8 @@ export function IssueHistoryDialog({ open, onOpenChange, issue }: Props) {
     if (!value) return t("history.emptyValue");
 
     if (event.type === IssueEventType.STATUS_CHANGED) {
+      // Los eventos anteriores al renombre guardaron CLOSED.
+      if (value === "CLOSED") return t("status.DONE");
       return value in STATUS_LABELS
         ? t(STATUS_LABELS[value as IssueStatus])
         : value;

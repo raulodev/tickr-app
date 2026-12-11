@@ -11,6 +11,7 @@ export interface MetricsProjectWorkloadDto {
   key: string;
   open: number;
   inProgress: number;
+  toVerify: number;
   closed: number;
   total: number;
 }

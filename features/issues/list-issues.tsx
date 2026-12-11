@@ -53,14 +53,17 @@ const STATUS_STYLES: Record<IssueStatus, string> = {
   [IssueStatus.OPEN]: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
   [IssueStatus.IN_PROGRESS]:
     "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  [IssueStatus.CLOSED]:
+  [IssueStatus.TO_VERIFY]:
+    "bg-violet-500/15 text-violet-600 dark:text-violet-400",
+  [IssueStatus.DONE]:
     "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
 };
 
 const STATUS_LABELS: Record<IssueStatus, string> = {
   [IssueStatus.OPEN]: "status.OPEN",
   [IssueStatus.IN_PROGRESS]: "status.IN_PROGRESS",
-  [IssueStatus.CLOSED]: "status.CLOSED",
+  [IssueStatus.TO_VERIFY]: "status.TO_VERIFY",
+  [IssueStatus.DONE]: "status.DONE",
 };
 
 const PRIORITY_STYLES: Record<IssuePriority, string> = {
@@ -168,7 +171,8 @@ export function ListIssues({ projectId }: Props) {
     { value: ALL, label: t("filters.all") },
     { value: IssueStatus.OPEN, label: t("status.OPEN") },
     { value: IssueStatus.IN_PROGRESS, label: t("status.IN_PROGRESS") },
-    { value: IssueStatus.CLOSED, label: t("status.CLOSED") },
+    { value: IssueStatus.TO_VERIFY, label: t("status.TO_VERIFY") },
+    { value: IssueStatus.DONE, label: t("status.DONE") },
   ];
 
   const priorityItems = [

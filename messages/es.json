@@ -63,8 +63,9 @@
         "title": "Issues por estado",
         "open": "Abiertos",
         "inProgress": "En progreso",
-        "closed": "Cerrados",
-        "completionRate": "Proporción cerrada"
+        "toVerify": "Para verificar",
+        "closed": "Hechos",
+        "completionRate": "Proporción hecha"
       },
       "risk": {
         "title": "Atención",
@@ -75,7 +76,7 @@
       "flow": {
         "title": "Últimos {days} días",
         "created": "Creados",
-        "closed": "Cerrados",
+        "closed": "Hechos",
         "net": "Neto"
       },
       "timing": {
@@ -173,7 +174,8 @@
     "status": {
       "OPEN": "Abierto",
       "IN_PROGRESS": "En progreso",
-      "CLOSED": "Cerrado"
+      "TO_VERIFY": "Para verificar",
+      "DONE": "Hecho"
     },
     "priority": {
       "LOW": "Baja",

@@ -9,6 +9,7 @@ export interface MetricsIssuesDto {
   total: number;
   open: number;
   inProgress: number;
+  toVerify: number;
   closed: number;
   /** @nullable */
   completionRate: number | null;

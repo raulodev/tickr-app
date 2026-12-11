@@ -63,8 +63,9 @@
         "title": "Issues by status",
         "open": "Open",
         "inProgress": "In progress",
-        "closed": "Closed",
-        "completionRate": "Closed share"
+        "toVerify": "To verify",
+        "closed": "Done",
+        "completionRate": "Done share"
       },
       "risk": {
         "title": "Attention",
@@ -75,7 +76,7 @@
       "flow": {
         "title": "Last {days} days",
         "created": "Created",
-        "closed": "Closed",
+        "closed": "Done",
         "net": "Net"
       },
       "timing": {
@@ -173,7 +174,8 @@
     "status": {
       "OPEN": "Open",
       "IN_PROGRESS": "In progress",
-      "CLOSED": "Closed"
+      "TO_VERIFY": "To verify",
+      "DONE": "Done"
     },
     "priority": {
       "LOW": "Low",

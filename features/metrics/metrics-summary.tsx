@@ -42,6 +42,7 @@ export function MetricsSummary() {
   const statusItems = [
     { key: "open", value: data.issues.open },
     { key: "inProgress", value: data.issues.inProgress },
+    { key: "toVerify", value: data.issues.toVerify },
     { key: "closed", value: data.issues.closed },
     { key: "completionRate", value: data.issues.completionRate },
   ] as const;
@@ -190,7 +191,8 @@ export function MetricsSummary() {
                 <span className="truncate">{project.name}</span>
                 <span className="shrink-0 text-muted-foreground">
                   {t("projects.counts", {
-                    open: project.open + project.inProgress,
+                    open:
+                      project.open + project.inProgress + project.toVerify,
                     total: project.total,
                   })}
                 </span>
