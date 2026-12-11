@@ -1,8 +1,15 @@
 "use client";
 
-import { CircleDot, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import {
+  CircleDot,
+  LayoutDashboard,
+  MoreHorizontal,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import {
@@ -39,6 +46,7 @@ import { PAGE_SIZE } from "@/lib/constants";
 export function ListProjects() {
   const t = useTranslations("projects");
   const format = useFormatter();
+  const router = useRouter();
   const [page, setPage] = useState(1);
   const { data, isPending, isError, refetch } = useProjectControllerList({
     page,
@@ -88,6 +96,16 @@ export function ListProjects() {
                         <MoreHorizontal className="size-4" aria-hidden />
                       </MenubarTrigger>
                       <MenubarContent align="end" className="w-auto min-w-40">
+                        <MenubarItem
+                          onClick={() =>
+                            router.push(
+                              `/dashboard/projects/${project.id}/board`,
+                            )
+                          }
+                        >
+                          <LayoutDashboard aria-hidden />
+                          {t("board")}
+                        </MenubarItem>
                         <MenubarItem onClick={() => setEditedProject(project)}>
                           <Pencil aria-hidden />
                           {t("dialog.edit.title")}

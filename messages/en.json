@@ -103,6 +103,7 @@
     "createdAt": "Created {date}",
     "issues": "{count, plural, =0 {No issues} one {# issue} other {# issues}}",
     "viewIssues": "View issues of {name}",
+    "board": "Open the board",
     "dialog": {
       "name": "Name",
       "namePlaceholder": "Project name",
@@ -150,6 +151,7 @@
     "title": "Issues",
     "add": "New issue",
     "back": "Back to projects",
+    "board": "Board",
     "projectTitle": "{name}",
     "loading": "Loading issues...",
     "error": "Could not load the issues. Please try again.",
@@ -323,6 +325,52 @@
       "previous": "Previous",
       "next": "Next",
       "page": "Go to page {page}"
+    }
+  },
+  "board": {
+    "title": "Agile board",
+    "projectTitle": "{name} · Board",
+    "backIssues": "Back to the issues",
+    "loading": "Loading the board...",
+    "error": "Could not load the board. Please try again.",
+    "empty": "The sprint has no issues yet.",
+    "noSprint": "This board has no active sprint.",
+    "columnEmpty": "No issues",
+    "newIssue": "New issue",
+    "moveFailed": "Could not move the issue. Please try again.",
+    "card": {
+      "unassigned": "No assignee"
+    },
+    "wip": {
+      "label": "Work in progress",
+      "counter": "{count}/{limit}",
+      "near": "Close to the work in progress limit",
+      "at": "Work in progress limit reached"
+    },
+    "sprint": {
+      "label": "Sprint {number}",
+      "dates": "{start} – {end}",
+      "weeksOption": "{count, plural, one {# week} other {# weeks}}",
+      "start": "Start sprint",
+      "startTitle": "Start a sprint",
+      "startDescription": "The current sprint closes. Its unfinished issues stay in the backlog.",
+      "duration": "Duration",
+      "carryOver": "Bring the unfinished issues",
+      "cancel": "Cancel",
+      "submit": "Start sprint",
+      "success": "Sprint {number} started",
+      "failed": "Could not start the sprint. Please try again."
+    },
+    "backlog": {
+      "action": "Backlog",
+      "title": "Backlog",
+      "description": "Project issues outside the active sprint.",
+      "empty": "No issues in the backlog.",
+      "add": "Add",
+      "addAction": "Add {key} to the sprint",
+      "success": "{key} added to the sprint",
+      "failed": "Could not add the issue. Please try again.",
+      "close": "Close"
     }
   },
   "tenant": {

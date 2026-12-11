@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Plus } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -32,10 +32,19 @@ export default function ProjectIssues() {
           {project ? t("projectTitle", { name: project.name }) : t("title")}
         </h1>
 
-        <Button type="button" onClick={() => setIsDialogOpen(true)}>
-          <Plus aria-hidden />
-          {t("add")}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            render={<Link href={`/dashboard/projects/${id}/board`} />}
+          >
+            <LayoutDashboard aria-hidden />
+            {t("board")}
+          </Button>
+          <Button type="button" onClick={() => setIsDialogOpen(true)}>
+            <Plus aria-hidden />
+            {t("add")}
+          </Button>
+        </div>
       </div>
 
       <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>

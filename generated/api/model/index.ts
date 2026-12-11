@@ -6,12 +6,19 @@
  */
 
 export * from './accessTokenResponseDto';
+export * from './addBoardIssueDto';
 export * from './addMemberDto';
 export * from './apiErrorResponseDto';
 export * from './authLoginResponseDto';
 export * from './authOrganizationResponseDto';
 export * from './authSessionResponseDto';
 export * from './authUserResponseDto';
+export * from './boardCardDto';
+export * from './boardColumnDto';
+export * from './boardProjectDto';
+export * from './boardResponseDto';
+export * from './boardSprintDto';
+export * from './boardWipDto';
 export * from './changeRoleDto';
 export * from './commentAuthorResponseDto';
 export * from './commentBodyDto';
@@ -55,6 +62,7 @@ export * from './metricsSummaryResponseDto';
 export * from './metricsTimingDto';
 export * from './metricsWindowDto';
 export * from './metricsWorkloadDto';
+export * from './moveBoardIssueDto';
 export * from './paginationMetaDto';
 export * from './projectControllerListParams';
 export * from './projectListResponseDto';
@@ -62,6 +70,8 @@ export * from './projectResponseDto';
 export * from './refreshDto';
 export * from './refreshTokenDto';
 export * from './role';
+export * from './sprintStatus';
+export * from './startSprintDto';
 export * from './switchTenantDto';
 export * from './tenantMemberResponseDto';
 export * from './tenantOrganizationResponseDto';
