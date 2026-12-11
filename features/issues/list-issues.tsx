@@ -369,7 +369,7 @@ export function ListIssues({ projectId }: Props) {
                 </TableCell>
                 <TableCell className="whitespace-normal">
                   {issue.assignee ? (
-                    issue.assignee.name ?? issue.assignee.email
+                    (issue.assignee.name ?? issue.assignee.email)
                   ) : (
                     <span className="text-muted-foreground">
                       {t("unassigned")}

@@ -47,7 +47,9 @@ export default function ProjectIssues() {
         </div>
       </div>
 
-      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+      <Suspense
+        fallback={<p className="text-muted-foreground">{t("loading")}</p>}
+      >
         <ListIssues projectId={id} />
       </Suspense>
 
