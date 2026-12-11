@@ -71,7 +71,7 @@ export function BacklogDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl max-h-[80vh]">
+      <DialogContent className="sm:max-w-xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("backlog.title")}</DialogTitle>
           <DialogDescription>{t("backlog.description")}</DialogDescription>
