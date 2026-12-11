@@ -40,6 +40,7 @@ export * from './issueListResponseDto';
 export * from './issuePriority';
 export * from './issueResponseDto';
 export * from './issueStatus';
+export * from './issueUserDto';
 export * from './loginDto';
 export * from './loginDtoProvider';
 export * from './metricsActivityDto';

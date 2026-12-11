@@ -154,6 +154,7 @@
     "loading": "Cargando issues...",
     "error": "No se pudieron cargar los issues. Inténtalo de nuevo.",
     "empty": "Todavía no hay issues",
+    "unassigned": "Sin responsable",
     "filters": {
       "search": "Buscar issues",
       "searchPlaceholder": "Buscar por título o clave",
@@ -168,6 +169,8 @@
       "labels": "Etiquetas",
       "status": "Estado",
       "priority": "Prioridad",
+      "reporter": "Creado por",
+      "assignee": "Responsable",
       "createdAt": "Creado",
       "actions": "Acciones"
     },

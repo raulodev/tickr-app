@@ -7,6 +7,7 @@
 import type { IssueLabel } from './issueLabel';
 import type { IssuePriority } from './issuePriority';
 import type { IssueStatus } from './issueStatus';
+import type { IssueUserDto } from './issueUserDto';
 
 export interface IssueListItemDto {
   id: string;
@@ -21,6 +22,9 @@ export interface IssueListItemDto {
   reporterId: string;
   /** @nullable */
   assigneeId: string | null;
+  reporter: IssueUserDto;
+  /** @nullable */
+  assignee: IssueUserDto | null;
   createdAt: string;
   updatedAt: string;
 }

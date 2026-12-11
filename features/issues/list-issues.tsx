@@ -80,7 +80,7 @@ const PRIORITY_LABELS: Record<IssuePriority, string> = {
   [IssuePriority.URGENT]: "priority.URGENT",
 };
 
-const columns = 7;
+const columns = 9;
 
 /** Valor del selector cuando no hay filtro aplicado. */
 const ALL = "all";
@@ -296,6 +296,8 @@ export function ListIssues({ projectId }: Props) {
             <TableHead>{t("columns.labels")}</TableHead>
             <TableHead>{t("columns.status")}</TableHead>
             <TableHead>{t("columns.priority")}</TableHead>
+            <TableHead>{t("columns.reporter")}</TableHead>
+            <TableHead>{t("columns.assignee")}</TableHead>
             <TableHead className="text-right">
               {t("columns.createdAt")}
             </TableHead>
@@ -361,6 +363,18 @@ export function ListIssues({ projectId }: Props) {
                   >
                     {t(PRIORITY_LABELS[issue.priority])}
                   </span>
+                </TableCell>
+                <TableCell className="whitespace-normal text-muted-foreground">
+                  {issue.reporter.name ?? issue.reporter.email}
+                </TableCell>
+                <TableCell className="whitespace-normal">
+                  {issue.assignee ? (
+                    issue.assignee.name ?? issue.assignee.email
+                  ) : (
+                    <span className="text-muted-foreground">
+                      {t("unassigned")}
+                    </span>
+                  )}
                 </TableCell>
                 <TableCell className="text-right text-muted-foreground">
                   {format.dateTime(new Date(issue.createdAt), {

@@ -154,6 +154,7 @@
     "loading": "Loading issues...",
     "error": "Could not load the issues. Please try again.",
     "empty": "No issues yet",
+    "unassigned": "No assignee",
     "filters": {
       "search": "Search issues",
       "searchPlaceholder": "Search by title or key",
@@ -168,6 +169,8 @@
       "labels": "Labels",
       "status": "Status",
       "priority": "Priority",
+      "reporter": "Created by",
+      "assignee": "Assignee",
       "createdAt": "Created",
       "actions": "Actions"
     },
