@@ -24,6 +24,7 @@ import { getMessageError } from "@/lib/utils";
 
 interface Props {
   projectId: string;
+  sprintId: string;
   backlog: BoardCardDto[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -31,6 +32,7 @@ interface Props {
 
 export function BacklogDialog({
   projectId,
+  sprintId,
   backlog,
   open,
   onOpenChange,
@@ -43,11 +45,11 @@ export function BacklogDialog({
     try {
       const board = await mutateAsync({
         projectId,
-        data: { issueId: issue.id },
+        data: { issueId: issue.id, sprintId },
       });
 
       queryClient.setQueryData(
-        getBoardControllerGetBoardQueryKey(projectId),
+        getBoardControllerGetBoardQueryKey(projectId, { sprintId }),
         board,
       );
 

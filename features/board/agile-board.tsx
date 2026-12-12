@@ -16,6 +16,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { CalendarDays, Plus } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ import { toast } from "@/components/ui/toast";
 import { BacklogDialog } from "@/features/board/backlog-dialog";
 import { BoardColumn } from "@/features/board/board-column";
 import { IssueCardView } from "@/features/board/issue-card";
+import { SprintSwitcher } from "@/features/board/sprint-switcher";
 import { StartSprintDialog } from "@/features/board/start-sprint-dialog";
 import { IssueDialog } from "@/features/issues/issue-dialog";
 import {
@@ -36,6 +38,7 @@ import {
   ApiErrorResponseDto,
   BoardResponseDto,
   IssueStatus,
+  SprintState,
 } from "@/generated/api/model";
 import { getMessageError } from "@/lib/utils";
 
@@ -100,6 +103,8 @@ function moveCard(
   };
 }
 
+const dayString = (date: Date) => date.toISOString().slice(0, 10);
+
 interface Props {
   projectId: string;
 }
@@ -108,8 +113,18 @@ export function AgileBoard({ projectId }: Props) {
   const t = useTranslations("board");
   const format = useFormatter();
   const queryClient = useQueryClient();
-  const queryKey = getBoardControllerGetBoardQueryKey(projectId);
-  const { data, isPending, isError } = useBoardControllerGetBoard(projectId);
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Sin "?sprint=" la API abre el sprint que contiene la fecha de hoy.
+  const requestedId = searchParams.get("sprint") ?? undefined;
+  const params = requestedId ? { sprintId: requestedId } : undefined;
+  const queryKey = getBoardControllerGetBoardQueryKey(projectId, params);
+  const { data, isPending, isError } = useBoardControllerGetBoard(
+    projectId,
+    params,
+  );
   const { mutate } = useBoardControllerMoveIssue();
 
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -123,6 +138,12 @@ export function AgileBoard({ projectId }: Props) {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
   );
+
+  function selectSprint(sprintId: string) {
+    const next = new URLSearchParams(searchParams.toString());
+    next.set("sprint", sprintId);
+    router.replace(`${pathname}?${next.toString()}`, { scroll: false });
+  }
 
   const activeCard = activeId
     ? data?.columns
@@ -138,7 +159,10 @@ export function AgileBoard({ projectId }: Props) {
     const { active, over } = event;
     setActiveId(null);
 
-    if (!over || !data) return;
+    if (!over || !data || !data.sprint) return;
+
+    const sprint = data.sprint;
+    if (sprint.state === SprintState.COMPLETED) return;
 
     const issueId = String(active.id);
     const from = data.columns.find((column) =>
@@ -179,7 +203,11 @@ export function AgileBoard({ projectId }: Props) {
     queryClient.setQueryData(queryKey, next);
 
     mutate(
-      { projectId, issueId, data: { status: targetStatus, position } },
+      {
+        projectId,
+        issueId,
+        data: { sprintId: sprint.id, status: targetStatus, position },
+      },
       {
         onSuccess: (board) => {
           queryClient.setQueryData(queryKey, board);
@@ -218,17 +246,27 @@ export function AgileBoard({ projectId }: Props) {
     return <p className="text-sm text-muted-foreground">{t("error")}</p>;
   }
 
-  const { sprint, wip, columns, backlog } = data;
+  const { sprint, wip, columns, backlog, sprints } = data;
+  const readOnly = sprint?.state === SprintState.COMPLETED;
+
+  const today = dayString(new Date());
+  const lastEnd = sprints.at(-1)?.endsAt;
+  const nextStart = lastEnd ? dayString(new Date(lastEnd)) : today;
+  const defaultStart = nextStart > today ? nextStart : today;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="min-w-40 flex-1">
-          <p className="text-sm font-medium">
-            {sprint
-              ? t("sprint.label", { number: sprint.number })
-              : t("noSprint")}
-          </p>
+        <div className="min-w-48 flex-1 space-y-1">
+          {sprints.length > 0 ? (
+            <SprintSwitcher
+              sprints={sprints}
+              selectedId={sprint?.id ?? null}
+              onSelect={selectSprint}
+            />
+          ) : (
+            <p className="text-sm font-medium">{t("noSprint")}</p>
+          )}
           {sprint && (
             <p className="flex items-center gap-1 text-xs text-muted-foreground">
               <CalendarDays className="size-3.5" aria-hidden />
@@ -272,7 +310,7 @@ export function AgileBoard({ projectId }: Props) {
         <Button
           type="button"
           variant="outline"
-          disabled={!sprint}
+          disabled={!sprint || readOnly}
           onClick={() => setBacklogOpen(true)}
         >
           {t("backlog.action")}
@@ -282,7 +320,7 @@ export function AgileBoard({ projectId }: Props) {
           variant="outline"
           onClick={() => setSprintOpen(true)}
         >
-          {t("sprint.start")}
+          {t("sprint.create")}
         </Button>
         <Button type="button" onClick={() => setIssueOpen(true)}>
           <Plus aria-hidden />
@@ -290,12 +328,16 @@ export function AgileBoard({ projectId }: Props) {
         </Button>
       </div>
 
+      {readOnly && (
+        <p className="text-sm text-muted-foreground">{t("sprint.readOnly")}</p>
+      )}
+
       {sprint && data.totalCards === 0 && (
         <p className="text-sm text-muted-foreground">{t("empty")}</p>
       )}
 
       <DndContext
-        sensors={sensors}
+        sensors={readOnly ? [] : sensors}
         collisionDetection={closestCorners}
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
@@ -318,12 +360,15 @@ export function AgileBoard({ projectId }: Props) {
 
       <StartSprintDialog
         projectId={projectId}
+        defaultStart={defaultStart}
         open={sprintOpen}
         onOpenChange={setSprintOpen}
+        onCreated={selectSprint}
       />
 
       <BacklogDialog
         projectId={projectId}
+        sprintId={sprint?.id ?? ""}
         backlog={backlog}
         open={backlogOpen}
         onOpenChange={setBacklogOpen}

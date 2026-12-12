@@ -7,4 +7,6 @@
 
 export interface AddBoardIssueDto {
   issueId: string;
+  /** Sprint que recibe la tarea */
+  sprintId: string;
 }

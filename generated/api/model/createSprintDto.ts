@@ -5,7 +5,9 @@
  * OpenAPI spec version: 1.0
  */
 
-export interface StartSprintDto {
+export interface CreateSprintDto {
+  /** Fecha de inicio en formato ISO. Por defecto, el día siguiente al fin del último sprint. */
+  startsAt?: string;
   /**
      * Duración en semanas
      * @minimum 1

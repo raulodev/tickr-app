@@ -7,6 +7,8 @@
 import type { IssueStatus } from './issueStatus';
 
 export interface MoveBoardIssueDto {
+  /** Sprint donde se mueve la tarea */
+  sprintId: string;
   status: IssueStatus;
   /**
      * @minimum 0

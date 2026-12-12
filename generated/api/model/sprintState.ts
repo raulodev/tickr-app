@@ -5,10 +5,11 @@
  * OpenAPI spec version: 1.0
  */
 
-export type SprintStatus = typeof SprintStatus[keyof typeof SprintStatus];
+export type SprintState = typeof SprintState[keyof typeof SprintState];
 
 
-export const SprintStatus = {
+export const SprintState = {
+  PLANNED: 'PLANNED',
   ACTIVE: 'ACTIVE',
   COMPLETED: 'COMPLETED',
 } as const;

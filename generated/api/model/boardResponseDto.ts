@@ -16,6 +16,13 @@ export interface BoardResponseDto {
   wipLimit: number;
   /** @nullable */
   sprint: BoardSprintDto | null;
+  /** Todos los sprints */
+  sprints: BoardSprintDto[];
+  /**
+     * Sprint de hoy
+     * @nullable
+     */
+  currentSprintId: string | null;
   columns: BoardColumnDto[];
   wip: BoardWipDto;
   totalCards: number;

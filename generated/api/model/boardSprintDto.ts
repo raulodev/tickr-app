@@ -4,7 +4,7 @@
  * Tickr
  * OpenAPI spec version: 1.0
  */
-import type { SprintStatus } from './sprintStatus';
+import type { SprintState } from './sprintState';
 
 export interface BoardSprintDto {
   id: string;
@@ -13,5 +13,5 @@ export interface BoardSprintDto {
   startsAt: string;
   endsAt: string;
   durationWeeks: number;
-  status: SprintStatus;
+  state: SprintState;
 }

@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { Suspense } from "react";
 
 import { AgileBoard } from "@/features/board/agile-board";
 import { useProjectControllerFindOne } from "@/generated/api";
@@ -27,7 +28,9 @@ export default function ProjectBoard() {
         {project ? t("projectTitle", { name: project.name }) : t("title")}
       </h1>
 
-      <AgileBoard projectId={id} />
+      <Suspense fallback={<p className="text-muted-foreground">{t("loading")}</p>}>
+        <AgileBoard projectId={id} />
+      </Suspense>
     </div>
   );
 }

@@ -26,9 +26,11 @@ import type {
 import type {
   AddBoardIssueDto,
   ApiErrorResponseDto,
+  BoardControllerGetBoardParams,
+  BoardControllerRemoveIssueParams,
   BoardResponseDto,
-  MoveBoardIssueDto,
-  StartSprintDto
+  CreateSprintDto,
+  MoveBoardIssueDto
 } from '../model';
 
 import { customInstance } from '../../../lib/api/axios-instance';
@@ -56,12 +58,14 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 
 export const boardControllerGetBoard = (
     projectId: string,
+    params?: BoardControllerGetBoardParams,
  options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
 ) => {
 
 
       return customInstance<BoardResponseDto>(
-      {url: `/api/projects/${projectId}/board`, method: 'GET', signal
+      {url: `/api/projects/${projectId}/board`, method: 'GET',
+        params, signal
     },
       options);
     }
@@ -69,23 +73,25 @@ export const boardControllerGetBoard = (
 
 
 
-export const getBoardControllerGetBoardQueryKey = (projectId: string,) => {
+export const getBoardControllerGetBoardQueryKey = (projectId: string,
+    params?: BoardControllerGetBoardParams,) => {
     return [
-    `/api/projects/${projectId}/board`
+    `/api/projects/${projectId}/board`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getBoardControllerGetBoardQueryOptions = <TData = Awaited<ReturnType<typeof boardControllerGetBoard>>, TError = ErrorType<ApiErrorResponseDto>>(projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+export const getBoardControllerGetBoardQueryOptions = <TData = Awaited<ReturnType<typeof boardControllerGetBoard>>, TError = ErrorType<ApiErrorResponseDto>>(projectId: string,
+    params?: BoardControllerGetBoardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getBoardControllerGetBoardQueryKey(projectId);
+  const queryKey =  queryOptions?.queryKey ?? getBoardControllerGetBoardQueryKey(projectId,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof boardControllerGetBoard>>> = ({ signal }) => boardControllerGetBoard(projectId, requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof boardControllerGetBoard>>> = ({ signal }) => boardControllerGetBoard(projectId,params, requestOptions, signal);
 
 
 
@@ -99,7 +105,8 @@ export type BoardControllerGetBoardQueryError = ErrorType<ApiErrorResponseDto>
 
 
 export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boardControllerGetBoard>>, TError = ErrorType<ApiErrorResponseDto>>(
- projectId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>> & Pick<
+ projectId: string,
+    params: undefined |  BoardControllerGetBoardParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof boardControllerGetBoard>>,
           TError,
@@ -109,7 +116,8 @@ export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boa
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boardControllerGetBoard>>, TError = ErrorType<ApiErrorResponseDto>>(
- projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>> & Pick<
+ projectId: string,
+    params?: BoardControllerGetBoardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof boardControllerGetBoard>>,
           TError,
@@ -119,16 +127,18 @@ export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boa
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boardControllerGetBoard>>, TError = ErrorType<ApiErrorResponseDto>>(
- projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ projectId: string,
+    params?: BoardControllerGetBoardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 
 export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boardControllerGetBoard>>, TError = ErrorType<ApiErrorResponseDto>>(
- projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ projectId: string,
+    params?: BoardControllerGetBoardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardControllerGetBoard>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getBoardControllerGetBoardQueryOptions(projectId,options)
+  const queryOptions = getBoardControllerGetBoardQueryOptions(projectId,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -140,9 +150,9 @@ export function useBoardControllerGetBoard<TData = Awaited<ReturnType<typeof boa
 
 
 
-export const boardControllerStartSprint = (
+export const boardControllerCreateSprint = (
     projectId: string,
-    startSprintDto: StartSprintDto,
+    createSprintDto: CreateSprintDto,
  options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
 ) => {
 
@@ -150,7 +160,7 @@ export const boardControllerStartSprint = (
       return customInstance<BoardResponseDto>(
       {url: `/api/projects/${projectId}/board/sprints`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
-      data: startSprintDto, signal
+      data: createSprintDto, signal
     },
       options);
     }
@@ -158,13 +168,13 @@ export const boardControllerStartSprint = (
 
 
 
-export const getBoardControllerStartSprintMutationKey = () => ['boardControllerStartSprint'] as const;
+export const getBoardControllerCreateSprintMutationKey = () => ['boardControllerCreateSprint'] as const;
 
-export const getBoardControllerStartSprintMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardControllerStartSprint>>, TError,BoardControllerStartSprintMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
-): UseMutationOptions<Awaited<ReturnType<typeof boardControllerStartSprint>>, TError,BoardControllerStartSprintMutationVariables, TContext> => {
+export const getBoardControllerCreateSprintMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardControllerCreateSprint>>, TError,BoardControllerCreateSprintMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof boardControllerCreateSprint>>, TError,BoardControllerCreateSprintMutationVariables, TContext> => {
 
-const mutationKey = getBoardControllerStartSprintMutationKey();
+const mutationKey = getBoardControllerCreateSprintMutationKey();
 const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -174,10 +184,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof boardControllerStartSprint>>, BoardControllerStartSprintMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof boardControllerCreateSprint>>, BoardControllerCreateSprintMutationVariables> = (props) => {
           const {projectId,data} = props ?? {};
 
-          return  boardControllerStartSprint(projectId,data,requestOptions)
+          return  boardControllerCreateSprint(projectId,data,requestOptions)
         }
 
 
@@ -187,20 +197,20 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type BoardControllerStartSprintMutationResult = NonNullable<Awaited<ReturnType<typeof boardControllerStartSprint>>>
-    export type BoardControllerStartSprintMutationBody = StartSprintDto
-    export type BoardControllerStartSprintMutationError = ErrorType<ApiErrorResponseDto>
-    export type BoardControllerStartSprintMutationVariables = {projectId: string;data: StartSprintDto}
+    export type BoardControllerCreateSprintMutationResult = NonNullable<Awaited<ReturnType<typeof boardControllerCreateSprint>>>
+    export type BoardControllerCreateSprintMutationBody = CreateSprintDto
+    export type BoardControllerCreateSprintMutationError = ErrorType<ApiErrorResponseDto>
+    export type BoardControllerCreateSprintMutationVariables = {projectId: string;data: CreateSprintDto}
 
-    export const useBoardControllerStartSprint = <TError = ErrorType<ApiErrorResponseDto>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardControllerStartSprint>>, TError,BoardControllerStartSprintMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+    export const useBoardControllerCreateSprint = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardControllerCreateSprint>>, TError,BoardControllerCreateSprintMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof boardControllerStartSprint>>,
+        Awaited<ReturnType<typeof boardControllerCreateSprint>>,
         TError,
-        BoardControllerStartSprintMutationVariables,
+        BoardControllerCreateSprintMutationVariables,
         TContext
       > => {
-      return useMutation(getBoardControllerStartSprintMutationOptions(options), queryClient);
+      return useMutation(getBoardControllerCreateSprintMutationOptions(options), queryClient);
     }
     export const boardControllerAddIssue = (
     projectId: string,
@@ -267,12 +277,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export const boardControllerRemoveIssue = (
     projectId: string,
     issueId: string,
+    params: BoardControllerRemoveIssueParams,
  options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
 ) => {
 
 
       return customInstance<BoardResponseDto>(
-      {url: `/api/projects/${projectId}/board/issues/${issueId}`, method: 'DELETE', signal
+      {url: `/api/projects/${projectId}/board/issues/${issueId}`, method: 'DELETE',
+        params, signal
     },
       options);
     }
@@ -297,9 +309,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
 
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof boardControllerRemoveIssue>>, BoardControllerRemoveIssueMutationVariables> = (props) => {
-          const {projectId,issueId} = props ?? {};
+          const {projectId,issueId,params} = props ?? {};
 
-          return  boardControllerRemoveIssue(projectId,issueId,requestOptions)
+          return  boardControllerRemoveIssue(projectId,issueId,params,requestOptions)
         }
 
 
@@ -312,7 +324,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type BoardControllerRemoveIssueMutationResult = NonNullable<Awaited<ReturnType<typeof boardControllerRemoveIssue>>>
 
     export type BoardControllerRemoveIssueMutationError = ErrorType<ApiErrorResponseDto>
-    export type BoardControllerRemoveIssueMutationVariables = {projectId: string;issueId: string}
+    export type BoardControllerRemoveIssueMutationVariables = {projectId: string;issueId: string;params: BoardControllerRemoveIssueParams}
 
     export const useBoardControllerRemoveIssue = <TError = ErrorType<ApiErrorResponseDto>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardControllerRemoveIssue>>, TError,BoardControllerRemoveIssueMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
