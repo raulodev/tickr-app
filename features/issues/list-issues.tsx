@@ -1,6 +1,13 @@
 "use client";
 
-import { History, MessageSquare, Pencil, Search, Trash2 } from "lucide-react";
+import {
+  History,
+  MessageSquare,
+  Pencil,
+  Search,
+  Trash2,
+  UserRound,
+} from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -39,7 +46,7 @@ import {
   IssueLabelBadge,
 } from "@/features/issues/issue-label-badge";
 import { IssueHistoryDialog } from "@/features/issues/issue-history-dialog";
-import { useIssueControllerList } from "@/generated/api";
+import { useAuthControllerMe, useIssueControllerList } from "@/generated/api";
 import {
   IssueLabel,
   IssueListItemDto,
@@ -103,6 +110,7 @@ export function ListIssues({ projectId }: Props) {
   const status = searchParams.get("status") ?? "";
   const priority = searchParams.get("priority") ?? "";
   const label = searchParams.get("label") ?? "";
+  const mine = searchParams.get("mine") === "1";
   const [search, setSearch] = useState(q);
   const [prevQ, setPrevQ] = useState(q);
 
@@ -155,10 +163,12 @@ export function ListIssues({ projectId }: Props) {
     return () => clearTimeout(timer);
   }, [search, q, updateFilters]);
 
+  const { data: me } = useAuthControllerMe();
   const { data, isPending, isError } = useIssueControllerList({
     page,
     limit: PAGE_SIZE,
     projectId,
+    assigneeId: mine ? me?.sub : undefined,
     q: q || undefined,
     status: status || undefined,
     priority: priority || undefined,
@@ -286,6 +296,16 @@ export function ListIssues({ projectId }: Props) {
             ))}
           </SelectContent>
         </Select>
+
+        <Button
+          type="button"
+          variant={mine ? "default" : "outline"}
+          aria-pressed={mine}
+          onClick={() => updateFilters({ mine: mine ? "" : "1" })}
+        >
+          <UserRound aria-hidden />
+          {t("filters.mine")}
+        </Button>
       </div>
 
       <Table>
@@ -326,7 +346,7 @@ export function ListIssues({ projectId }: Props) {
           {!isPending && !isError && issues.length === 0 && (
             <TableRow>
               <TableCell colSpan={columns} className="text-muted-foreground">
-                {t("empty")}
+                {mine ? t("emptyMine") : t("empty")}
               </TableCell>
             </TableRow>
           )}

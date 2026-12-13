@@ -156,6 +156,7 @@
     "loading": "Loading issues...",
     "error": "Could not load the issues. Please try again.",
     "empty": "No issues yet",
+    "emptyMine": "You have no assigned issues",
     "unassigned": "No assignee",
     "filters": {
       "search": "Search issues",
@@ -163,7 +164,8 @@
       "status": "Filter by status",
       "priority": "Filter by priority",
       "label": "Filter by label",
-      "all": "All"
+      "all": "All",
+      "mine": "Assigned to me"
     },
     "columns": {
       "key": "Key",
@@ -334,9 +336,11 @@
     "loading": "Loading the board...",
     "error": "Could not load the board. Please try again.",
     "empty": "The sprint has no issues yet.",
+    "emptyMine": "You have no assigned issues in this sprint.",
     "noSprint": "This board has no sprints yet.",
     "columnEmpty": "No issues",
     "newIssue": "New issue",
+    "mine": "Assigned to me",
     "moveFailed": "Could not move the issue. Please try again.",
     "card": {
       "unassigned": "No assignee"

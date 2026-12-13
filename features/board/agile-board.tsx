@@ -14,7 +14,7 @@ import {
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
-import { CalendarDays, Plus } from "lucide-react";
+import { CalendarDays, Plus, UserRound } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -31,6 +31,7 @@ import { IssueDialog } from "@/features/issues/issue-dialog";
 import {
   getBoardControllerGetBoardQueryKey,
   getIssueControllerListQueryKey,
+  useAuthControllerMe,
   useBoardControllerGetBoard,
   useBoardControllerMoveIssue,
 } from "@/generated/api";
@@ -119,6 +120,8 @@ export function AgileBoard({ projectId }: Props) {
 
   // Sin "?sprint=" la API abre el sprint que contiene la fecha de hoy.
   const requestedId = searchParams.get("sprint") ?? undefined;
+  const mineOnly = searchParams.get("mine") === "1";
+  const { data: me } = useAuthControllerMe();
   const params = requestedId ? { sprintId: requestedId } : undefined;
   const queryKey = getBoardControllerGetBoardQueryKey(projectId, params);
   const { data, isPending, isError } = useBoardControllerGetBoard(
@@ -142,6 +145,16 @@ export function AgileBoard({ projectId }: Props) {
   function selectSprint(sprintId: string) {
     const next = new URLSearchParams(searchParams.toString());
     next.set("sprint", sprintId);
+    router.replace(`${pathname}?${next.toString()}`, { scroll: false });
+  }
+
+  function toggleMine() {
+    const next = new URLSearchParams(searchParams.toString());
+    if (mineOnly) {
+      next.delete("mine");
+    } else {
+      next.set("mine", "1");
+    }
     router.replace(`${pathname}?${next.toString()}`, { scroll: false });
   }
 
@@ -249,6 +262,22 @@ export function AgileBoard({ projectId }: Props) {
   const { sprint, wip, columns, backlog, sprints } = data;
   const readOnly = sprint?.state === SprintState.COMPLETED;
 
+  // El filtro es solo visual: el arrastre sigue usando las columnas completas.
+  const meId = me?.sub;
+  const visibleColumns =
+    mineOnly && meId
+      ? columns.map((column) => {
+          const cards = column.cards.filter(
+            (card) => card.assigneeId === meId,
+          );
+          return { ...column, count: cards.length, cards };
+        })
+      : columns;
+  const visibleCards = visibleColumns.reduce(
+    (total, column) => total + column.cards.length,
+    0,
+  );
+
   const today = dayString(new Date());
   const lastEnd = sprints.at(-1)?.endsAt;
   const nextStart = lastEnd ? dayString(new Date(lastEnd)) : today;
@@ -309,6 +338,15 @@ export function AgileBoard({ projectId }: Props) {
 
         <Button
           type="button"
+          variant={mineOnly ? "default" : "outline"}
+          aria-pressed={mineOnly}
+          onClick={toggleMine}
+        >
+          <UserRound aria-hidden />
+          {t("mine")}
+        </Button>
+        <Button
+          type="button"
           variant="outline"
           disabled={!sprint || readOnly}
           onClick={() => setBacklogOpen(true)}
@@ -332,8 +370,10 @@ export function AgileBoard({ projectId }: Props) {
         <p className="text-sm text-muted-foreground">{t("sprint.readOnly")}</p>
       )}
 
-      {sprint && data.totalCards === 0 && (
-        <p className="text-sm text-muted-foreground">{t("empty")}</p>
+      {sprint && visibleCards === 0 && (
+        <p className="text-sm text-muted-foreground">
+          {mineOnly ? t("emptyMine") : t("empty")}
+        </p>
       )}
 
       <DndContext
@@ -344,7 +384,7 @@ export function AgileBoard({ projectId }: Props) {
         onDragCancel={() => setActiveId(null)}
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-          {columns.map((column) => (
+          {visibleColumns.map((column) => (
             <BoardColumn
               key={column.status}
               column={column}

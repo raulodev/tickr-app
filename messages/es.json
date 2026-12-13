@@ -156,6 +156,7 @@
     "loading": "Cargando issues...",
     "error": "No se pudieron cargar los issues. Inténtalo de nuevo.",
     "empty": "Todavía no hay issues",
+    "emptyMine": "No tienes issues asignados",
     "unassigned": "Sin responsable",
     "filters": {
       "search": "Buscar issues",
@@ -163,7 +164,8 @@
       "status": "Filtrar por estado",
       "priority": "Filtrar por prioridad",
       "label": "Filtrar por etiqueta",
-      "all": "Todos"
+      "all": "Todos",
+      "mine": "Para mí"
     },
     "columns": {
       "key": "Clave",
@@ -334,9 +336,11 @@
     "loading": "Cargando el tablero...",
     "error": "No se pudo cargar el tablero. Inténtalo de nuevo.",
     "empty": "El sprint no tiene tareas todavía.",
+    "emptyMine": "No tienes tareas asignadas en este sprint.",
     "noSprint": "Este tablero todavía no tiene sprints.",
     "columnEmpty": "Sin tareas",
     "newIssue": "Nuevo issue",
+    "mine": "Para mí",
     "moveFailed": "No se pudo mover la tarea. Inténtalo de nuevo.",
     "card": {
       "unassigned": "Sin responsable"
