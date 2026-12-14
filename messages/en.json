@@ -28,6 +28,47 @@
         "description": "See how much work each project holds before deciding where to spend the day."
       }
     },
+    "preview": {
+      "title": "Board · TICK project",
+      "columns": {
+        "todo": "To do",
+        "progress": "In progress",
+        "done": "Done"
+      },
+      "issues": {
+        "login": "Sign in with GitHub fails on the redirect",
+        "board": "Add drag and drop to the board",
+        "sprint": "Filter issues by sprint",
+        "comments": "Show the comment count on the card",
+        "history": "Keep a history of issue changes"
+      }
+    },
+    "steps": {
+      "title": "Three steps to a working board",
+      "description": "Setup takes a few minutes.",
+      "signIn": {
+        "title": "Sign in with GitHub",
+        "description": "Use your GitHub account. No new password to remember."
+      },
+      "project": {
+        "title": "Create a project",
+        "description": "Give the project a name and a short key for its issues."
+      },
+      "plan": {
+        "title": "Plan and ship",
+        "description": "Add issues, move them on the board and follow the metrics."
+      }
+    },
+    "cta": {
+      "title": "Put your team's work in one place",
+      "description": "Start with your GitHub account and invite your teammates from the dashboard.",
+      "action": "Continue with GitHub",
+      "points": {
+        "work": "Projects, issues and sprints",
+        "github": "GitHub sign-in",
+        "free": "Free to start"
+      }
+    },
     "footer": {
       "tagline": "Tickr — issue tracking for small teams"
     }
@@ -448,6 +489,7 @@
     "spanish": "Spanish"
   },
   "ModeToggle": {
+    "label": "Change theme",
     "dark": "Dark",
     "light": "Light",
     "system": "System"

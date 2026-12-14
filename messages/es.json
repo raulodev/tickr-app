@@ -28,6 +28,47 @@
         "description": "Consulta cuánto trabajo tiene cada proyecto antes de decidir dónde invertir el día."
       }
     },
+    "preview": {
+      "title": "Tablero · proyecto TICK",
+      "columns": {
+        "todo": "Por hacer",
+        "progress": "En curso",
+        "done": "Hecho"
+      },
+      "issues": {
+        "login": "El inicio de sesión con GitHub falla en la redirección",
+        "board": "Añadir arrastrar y soltar al tablero",
+        "sprint": "Filtrar issues por sprint",
+        "comments": "Mostrar el número de comentarios en la tarjeta",
+        "history": "Guardar un historial de cambios del issue"
+      }
+    },
+    "steps": {
+      "title": "Tres pasos para un tablero en marcha",
+      "description": "La configuración tarda unos minutos.",
+      "signIn": {
+        "title": "Inicia sesión con GitHub",
+        "description": "Usa tu cuenta de GitHub. Sin contraseñas nuevas."
+      },
+      "project": {
+        "title": "Crea un proyecto",
+        "description": "Dale un nombre y una clave corta para sus issues."
+      },
+      "plan": {
+        "title": "Planifica y entrega",
+        "description": "Añade issues, muévelos en el tablero y sigue las métricas."
+      }
+    },
+    "cta": {
+      "title": "Todo el trabajo de tu equipo en un solo lugar",
+      "description": "Empieza con tu cuenta de GitHub e invita a tu equipo desde el panel.",
+      "action": "Continuar con GitHub",
+      "points": {
+        "work": "Proyectos, issues y sprints",
+        "github": "Acceso con GitHub",
+        "free": "Empieza gratis"
+      }
+    },
     "footer": {
       "tagline": "Tickr — seguimiento de issues para equipos pequeños"
     }
@@ -448,6 +489,7 @@
     "spanish": "Español"
   },
   "ModeToggle": {
+    "label": "Cambiar tema",
     "dark": "Oscuro",
     "light": "Claro",
     "system": "Sistema"
