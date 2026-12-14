@@ -84,13 +84,13 @@ function moveCard(
     })),
   }));
 
-  const wipCount = nextColumns
-    .filter(
-      (column) =>
-        column.status === IssueStatus.IN_PROGRESS ||
-        column.status === IssueStatus.TO_VERIFY,
-    )
-    .reduce((total, column) => total + column.count, 0);
+  // El WIP mide el sprint completo: se ajusta con la diferencia, no con la vista.
+  const isActive = (value: IssueStatus) =>
+    value === IssueStatus.IN_PROGRESS || value === IssueStatus.TO_VERIFY;
+  const wipCount =
+    board.wip.count +
+    (isActive(status) ? 1 : 0) -
+    (isActive(card.status) ? 1 : 0);
 
   return {
     ...board,
@@ -122,7 +122,14 @@ export function AgileBoard({ projectId }: Props) {
   const requestedId = searchParams.get("sprint") ?? undefined;
   const mineOnly = searchParams.get("mine") === "1";
   const { data: me } = useAuthControllerMe();
-  const params = requestedId ? { sprintId: requestedId } : undefined;
+  const assigneeId = mineOnly ? me?.sub : undefined;
+  const params =
+    requestedId || assigneeId
+      ? {
+          ...(requestedId ? { sprintId: requestedId } : {}),
+          ...(assigneeId ? { assigneeId } : {}),
+        }
+      : undefined;
   const queryKey = getBoardControllerGetBoardQueryKey(projectId, params);
   const { data, isPending, isError } = useBoardControllerGetBoard(
     projectId,
@@ -209,6 +216,16 @@ export function AgileBoard({ projectId }: Props) {
       if (position < 0) return;
     }
 
+    // La vista filtrada no tiene el orden real: se manda la posición guardada.
+    const last = target.cards.at(-1);
+    const targetCard = target.cards[position];
+    const apiPosition =
+      overId === targetStatus
+        ? last?.position !== undefined
+          ? last.position + 1
+          : target.cards.length
+        : (targetCard?.position ?? position);
+
     const snapshot = data;
     const next = moveCard(snapshot, issueId, targetStatus, position);
     if (next === snapshot) return;
@@ -219,11 +236,14 @@ export function AgileBoard({ projectId }: Props) {
       {
         projectId,
         issueId,
-        data: { sprintId: sprint.id, status: targetStatus, position },
+        data: { sprintId: sprint.id, status: targetStatus, position: apiPosition },
       },
       {
-        onSuccess: (board) => {
-          queryClient.setQueryData(queryKey, board);
+        onSuccess: () => {
+          // La respuesta no trae el filtro: se vuelve a pedir la vista actual.
+          queryClient.invalidateQueries({
+            queryKey: getBoardControllerGetBoardQueryKey(projectId),
+          });
 
           queryClient.invalidateQueries({
             queryKey: getIssueControllerListQueryKey(),
@@ -259,24 +279,8 @@ export function AgileBoard({ projectId }: Props) {
     return <p className="text-sm text-muted-foreground">{t("error")}</p>;
   }
 
-  const { sprint, wip, columns, backlog, sprints } = data;
+  const { sprint, wip, columns, backlog, sprints, totalCards } = data;
   const readOnly = sprint?.state === SprintState.COMPLETED;
-
-  // El filtro es solo visual: el arrastre sigue usando las columnas completas.
-  const meId = me?.sub;
-  const visibleColumns =
-    mineOnly && meId
-      ? columns.map((column) => {
-          const cards = column.cards.filter(
-            (card) => card.assigneeId === meId,
-          );
-          return { ...column, count: cards.length, cards };
-        })
-      : columns;
-  const visibleCards = visibleColumns.reduce(
-    (total, column) => total + column.cards.length,
-    0,
-  );
 
   const today = dayString(new Date());
   const lastEnd = sprints.at(-1)?.endsAt;
@@ -370,7 +374,7 @@ export function AgileBoard({ projectId }: Props) {
         <p className="text-sm text-muted-foreground">{t("sprint.readOnly")}</p>
       )}
 
-      {sprint && visibleCards === 0 && (
+      {sprint && totalCards === 0 && (
         <p className="text-sm text-muted-foreground">
           {mineOnly ? t("emptyMine") : t("empty")}
         </p>
@@ -384,7 +388,7 @@ export function AgileBoard({ projectId }: Props) {
         onDragCancel={() => setActiveId(null)}
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-          {visibleColumns.map((column) => (
+          {columns.map((column) => (
             <BoardColumn
               key={column.status}
               column={column}

@@ -43,15 +43,15 @@ export function BacklogDialog({
 
   async function onAdd(issue: BoardCardDto) {
     try {
-      const board = await mutateAsync({
+      await mutateAsync({
         projectId,
         data: { issueId: issue.id, sprintId },
       });
 
-      queryClient.setQueryData(
-        getBoardControllerGetBoardQueryKey(projectId, { sprintId }),
-        board,
-      );
+      // La clave incluye los filtros: se invalida el tablero completo.
+      await queryClient.invalidateQueries({
+        queryKey: getBoardControllerGetBoardQueryKey(projectId),
+      });
 
       toast.add({
         type: "success",
