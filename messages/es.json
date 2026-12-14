@@ -384,7 +384,8 @@
     "mine": "Para mí",
     "moveFailed": "No se pudo mover la tarea. Inténtalo de nuevo.",
     "card": {
-      "unassigned": "Sin responsable"
+      "unassigned": "Sin responsable",
+      "open": "Abrir el issue {key}"
     },
     "wip": {
       "label": "Trabajo en curso",

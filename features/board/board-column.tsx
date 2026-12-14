@@ -8,7 +8,7 @@ import { useDroppable } from "@dnd-kit/core";
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
 
-import { BoardColumnDto, IssueStatus } from "@/generated/api/model";
+import { BoardCardDto, BoardColumnDto, IssueStatus } from "@/generated/api/model";
 import { IssueCard } from "@/features/board/issue-card";
 
 const ACTIVE_STATUSES = new Set<IssueStatus>([
@@ -19,9 +19,10 @@ const ACTIVE_STATUSES = new Set<IssueStatus>([
 interface Props {
   column: BoardColumnDto;
   wipAlert: boolean;
+  onOpenIssue?: (issue: BoardCardDto) => void;
 }
 
-export function BoardColumn({ column, wipAlert }: Props) {
+export function BoardColumn({ column, wipAlert, onOpenIssue }: Props) {
   const t = useTranslations("board");
   const tIssues = useTranslations("issues");
   const { setNodeRef, isOver } = useDroppable({
@@ -60,7 +61,7 @@ export function BoardColumn({ column, wipAlert }: Props) {
           )}
         >
           {column.cards.map((card) => (
-            <IssueCard key={card.id} issue={card} />
+            <IssueCard key={card.id} issue={card} onOpen={onOpenIssue} />
           ))}
 
           {column.cards.length === 0 && (

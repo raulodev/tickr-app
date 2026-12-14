@@ -37,6 +37,7 @@ import {
 } from "@/generated/api";
 import {
   ApiErrorResponseDto,
+  BoardCardDto,
   BoardResponseDto,
   IssueStatus,
   SprintState,
@@ -141,6 +142,7 @@ export function AgileBoard({ projectId }: Props) {
   const [sprintOpen, setSprintOpen] = useState(false);
   const [backlogOpen, setBacklogOpen] = useState(false);
   const [issueOpen, setIssueOpen] = useState(false);
+  const [openedCard, setOpenedCard] = useState<BoardCardDto | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -393,6 +395,7 @@ export function AgileBoard({ projectId }: Props) {
               key={column.status}
               column={column}
               wipAlert={wip.atLimit}
+              onOpenIssue={setOpenedCard}
             />
           ))}
         </div>
@@ -422,6 +425,18 @@ export function AgileBoard({ projectId }: Props) {
         projectId={projectId}
         open={issueOpen}
         onOpenChange={setIssueOpen}
+      />
+
+      <IssueDialog
+        key={openedCard?.id ?? "closed"}
+        projectId={projectId}
+        issue={openedCard ?? undefined}
+        open={openedCard !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setOpenedCard(null);
+          }
+        }}
       />
     </div>
   );

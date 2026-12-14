@@ -384,7 +384,8 @@
     "mine": "Assigned to me",
     "moveFailed": "Could not move the issue. Please try again.",
     "card": {
-      "unassigned": "No assignee"
+      "unassigned": "No assignee",
+      "open": "Open issue {key}"
     },
     "wip": {
       "label": "Work in progress",

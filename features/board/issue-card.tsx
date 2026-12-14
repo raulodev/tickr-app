@@ -4,6 +4,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 
 import { BoardCardDto, IssuePriority } from "@/generated/api/model";
 
@@ -60,9 +61,15 @@ export function IssueCardView({ issue, overlay }: ViewProps) {
 
 interface Props {
   issue: BoardCardDto;
+  onOpen?: (issue: BoardCardDto) => void;
 }
 
-export function IssueCard({ issue }: Props) {
+/** Movimiento máximo, en píxeles, para tratar el gesto como un clic. */
+const CLICK_TOLERANCE = 4;
+
+export function IssueCard({ issue, onOpen }: Props) {
+  const t = useTranslations("board");
+  const pressStart = useRef<{ x: number; y: number } | null>(null);
   const {
     attributes,
     listeners,
@@ -72,6 +79,20 @@ export function IssueCard({ issue }: Props) {
     isDragging,
   } = useSortable({ id: issue.id, data: { status: issue.status } });
 
+  // Arrastrar y soltar también dispara un clic: se descarta si el puntero se movió.
+  function handleClick(event: React.MouseEvent) {
+    const start = pressStart.current;
+    pressStart.current = null;
+    if (!onOpen) return;
+    if (
+      start &&
+      Math.hypot(event.clientX - start.x, event.clientY - start.y) >
+        CLICK_TOLERANCE
+    )
+      return;
+    onOpen(issue);
+  }
+
   return (
     <div
       ref={setNodeRef}
@@ -79,6 +100,11 @@ export function IssueCard({ issue }: Props) {
         transform: CSS.Translate.toString(transform),
         transition,
       }}
+      title={onOpen ? t("card.open", { key: issue.key }) : undefined}
+      onPointerDownCapture={(event) => {
+        pressStart.current = { x: event.clientX, y: event.clientY };
+      }}
+      onClick={handleClick}
       className={cn(
         "cursor-grab touch-none outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         isDragging && "opacity-40",
