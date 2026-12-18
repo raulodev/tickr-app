@@ -1,8 +1,14 @@
 "use client";
 
 import Image from "@tiptap/extension-image";
+import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Markdown } from "@tiptap/markdown";
-import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import {
+  EditorContent,
+  useEditor,
+  useEditorState,
+  type Editor,
+} from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import {
   Bold,
@@ -32,6 +38,10 @@ const MAX_DIMENSION = 1600;
 const MAX_DATA_URL_LENGTH = Math.ceil((MAX_IMAGE_BYTES * 4) / 3) + 64;
 
 const IMAGE_TYPES = "image/png,image/jpeg,image/webp,image/gif";
+
+// Marcas markdown que indican que el texto pegado debe renderizarse.
+const MARKDOWN_PATTERN =
+  /(^|\n)\s{0,3}(#{1,6}\s|[-*+]\s|\d+\.\s|>\s|```|~~~)|\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|`[^`\n]+`|!?\[[^\]\n]*\]\([^)\s]+\)|(^|\n)\s*([-*_]\s*){3,}(\n|$)/;
 
 function getImageFiles(files: FileList | null | undefined) {
   return Array.from(files ?? []).filter((file) =>
@@ -79,6 +89,7 @@ export function IssueDescriptionEditor({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const onChangeRef = useRef(onChange);
   const insertFileRef = useRef<(file: File) => void>(() => {});
+  const editorRef = useRef<Editor | null>(null);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -89,20 +100,47 @@ export function IssueDescriptionEditor({
     editable: !disabled,
     content: value,
     contentType: "markdown",
-    extensions: [StarterKit, Image.configure({ allowBase64: true }), Markdown],
+    extensions: [
+      StarterKit,
+      TaskList,
+      TaskItem,
+      Image.configure({ allowBase64: true }),
+      Markdown,
+      TaskItem.configure({
+        nested: true,
+      }),
+    ],
     editorProps: {
       attributes: {
         class:
-          "min-h-40 w-full px-3 py-2 text-sm outline-none [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_h2]:mt-2 [&_h2]:text-base [&_h2]:font-semibold [&_h3]:mt-2 [&_h3]:font-semibold [&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-md [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-1 [&_pre]:rounded [&_pre]:bg-muted [&_pre]:p-2 [&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-5",
+          "min-h-40 w-full px-3 py-2 text-sm outline-none [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_h2]:mt-2 [&_h2]:text-base [&_h2]:font-semibold [&_h3]:mt-2 [&_h3]:font-semibold [&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-md [&_li[data-checked]]:flex [&_li[data-checked]]:items-start [&_li[data-checked]]:gap-2 [&_li[data-checked]>div]:flex-1 [&_li[data-checked]>label]:mt-1 [&_li[data-checked]>label]:flex [&_li[data-checked]>label]:h-5 [&_li[data-checked]>label]:items-center [&_li[data-checked]_input]:size-3.5 [&_li[data-checked]_input]:cursor-pointer [&_li[data-checked]_input]:accent-primary [&_li[data-checked=true]>div]:text-muted-foreground [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-1 [&_pre]:rounded [&_pre]:bg-muted [&_pre]:p-2 [&_ul[data-type=taskList]]:my-1 [&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:pl-0 [&_ul]:my-1 [&_ul]:list-disc [&_ul]:pl-5",
         "aria-multiline": "true",
       },
       handlePaste: (_view, event) => {
         const files = getImageFiles(event.clipboardData?.files);
-        if (files.length === 0) return false;
+        if (files.length > 0) {
+          event.preventDefault();
+          for (const file of files) insertFileRef.current(file);
+          return true;
+        }
 
-        event.preventDefault();
-        for (const file of files) insertFileRef.current(file);
-        return true;
+        const clipboard = event.clipboardData;
+        if (!clipboard) return false;
+
+        const editor = editorRef.current;
+        if (!editor) return false;
+
+        // Si el texto copiado es markdown, se renderiza aunque el portapapeles
+        // traiga HTML (por ejemplo, al copiar desde un chat o un visor).
+        const text = clipboard.getData("text/plain");
+        if (text && MARKDOWN_PATTERN.test(text)) {
+          event.preventDefault();
+          editor.commands.insertContent(text, { contentType: "markdown" });
+          return true;
+        }
+
+        // En los demás casos TipTap pega el HTML si existe, o el texto plano.
+        return false;
       },
       handleDrop: (_view, event) => {
         const files = getImageFiles(event.dataTransfer?.files);
@@ -147,6 +185,10 @@ export function IssueDescriptionEditor({
   useEffect(() => {
     insertFileRef.current = insertFile;
   }, [insertFile]);
+
+  useEffect(() => {
+    editorRef.current = editor ?? null;
+  }, [editor]);
 
   // Sincroniza el contenido cuando el formulario se llena o se limpia.
   useEffect(() => {
@@ -272,7 +314,9 @@ export function IssueDescriptionEditor({
           aria-pressed={state?.heading ?? false}
           className={cn(state?.heading && "bg-muted text-foreground")}
           disabled={isDisabled}
-          onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
+          onClick={() =>
+            editor?.chain().focus().toggleHeading({ level: 2 }).run()
+          }
         >
           <Heading2 aria-hidden />
         </Button>
