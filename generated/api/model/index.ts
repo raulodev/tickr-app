@@ -17,6 +17,7 @@ export * from './boardCardDto';
 export * from './boardColumnDto';
 export * from './boardControllerGetBoardParams';
 export * from './boardControllerRemoveIssueParams';
+export * from './boardListItemDto';
 export * from './boardProjectDto';
 export * from './boardResponseDto';
 export * from './boardSprintDto';

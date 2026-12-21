@@ -28,6 +28,7 @@ import type {
   ApiErrorResponseDto,
   BoardControllerGetBoardParams,
   BoardControllerRemoveIssueParams,
+  BoardListItemDto,
   BoardResponseDto,
   CreateSprintDto,
   MoveBoardIssueDto
@@ -399,3 +400,89 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getBoardControllerMoveIssueMutationOptions(options), queryClient);
     }
+    export const boardsControllerList = (
+
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<BoardListItemDto[]>(
+      {url: `/api/boards`, method: 'GET', signal
+    },
+      options);
+    }
+
+
+
+
+export const getBoardsControllerListQueryKey = () => {
+    return [
+    `/api/boards`
+    ] as const;
+    }
+
+
+export const getBoardsControllerListQueryOptions = <TData = Awaited<ReturnType<typeof boardsControllerList>>, TError = ErrorType<ApiErrorResponseDto>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardsControllerList>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getBoardsControllerListQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof boardsControllerList>>> = ({ signal }) => boardsControllerList(requestOptions, signal);
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof boardsControllerList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type BoardsControllerListQueryResult = NonNullable<Awaited<ReturnType<typeof boardsControllerList>>>
+export type BoardsControllerListQueryError = ErrorType<ApiErrorResponseDto>
+
+
+export function useBoardsControllerList<TData = Awaited<ReturnType<typeof boardsControllerList>>, TError = ErrorType<ApiErrorResponseDto>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardsControllerList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof boardsControllerList>>,
+          TError,
+          Awaited<ReturnType<typeof boardsControllerList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useBoardsControllerList<TData = Awaited<ReturnType<typeof boardsControllerList>>, TError = ErrorType<ApiErrorResponseDto>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardsControllerList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof boardsControllerList>>,
+          TError,
+          Awaited<ReturnType<typeof boardsControllerList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useBoardsControllerList<TData = Awaited<ReturnType<typeof boardsControllerList>>, TError = ErrorType<ApiErrorResponseDto>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardsControllerList>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useBoardsControllerList<TData = Awaited<ReturnType<typeof boardsControllerList>>, TError = ErrorType<ApiErrorResponseDto>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardsControllerList>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getBoardsControllerListQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

@@ -6,10 +6,10 @@
  */
 
 export interface CreateSprintDto {
-  /** Fecha de inicio en formato ISO. Por defecto, el día siguiente al fin del último sprint. */
+  /** Start date in ISO format. By default, the day after the end of the last sprint. */
   startsAt?: string;
   /**
-     * Duración en semanas
+     * Duration in weeks
      * @minimum 1
      * @maximum 4
      */

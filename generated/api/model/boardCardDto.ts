@@ -27,6 +27,6 @@ export interface BoardCardDto {
   assignee: IssueUserDto | null;
   createdAt: string;
   updatedAt: string;
-  /** Orden dentro de la columna */
+  /** Order inside the column */
   position?: number;
 }
