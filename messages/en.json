@@ -513,6 +513,18 @@
         "confirm": "Remove",
         "success": "Member removed",
         "failed": "Could not remove the member. Please try again."
+      },
+      "projects": {
+        "action": "Manage projects of {name}",
+        "title": "Project access",
+        "description": "Choose the projects {name} can access in the organization.",
+        "loading": "Loading projects...",
+        "error": "Could not load the project access. Please try again.",
+        "empty": "No projects yet",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "success": "Project access updated for {name}",
+        "failed": "Could not update the project access. Please try again."
       }
     }
   },

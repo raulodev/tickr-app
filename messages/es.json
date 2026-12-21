@@ -513,6 +513,18 @@
         "confirm": "Eliminar",
         "success": "Miembro eliminado",
         "failed": "No se pudo eliminar al miembro. Inténtalo de nuevo."
+      },
+      "projects": {
+        "action": "Administrar proyectos de {name}",
+        "title": "Acceso a proyectos",
+        "description": "Elige los proyectos a los que {name} puede acceder en la organización.",
+        "loading": "Cargando proyectos...",
+        "error": "No se pudo cargar el acceso a proyectos. Inténtalo de nuevo.",
+        "empty": "Aún no hay proyectos",
+        "cancel": "Cancelar",
+        "save": "Guardar cambios",
+        "success": "Acceso a proyectos actualizado para {name}",
+        "failed": "No se pudo actualizar el acceso a proyectos. Inténtalo de nuevo."
       }
     }
   },

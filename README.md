@@ -11,6 +11,7 @@ Tickr API and uses GitHub for sign-in.
 - Issue list with comments, labels, history and a rich text description editor.
 - Agile board with sprints, drag and drop, and a backlog.
 - Tenant members and roles.
+- Project-level access: admins assign projects to members.
 - Dark and light theme.
 - Interface in English and Spanish.
 

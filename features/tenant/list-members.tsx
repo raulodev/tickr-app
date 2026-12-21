@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Crown, Pencil, Trash2 } from "lucide-react";
+import { Crown, FolderKanban, Pencil, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -18,6 +18,7 @@ import { useTenantControllerListMembers } from "@/generated/api";
 import { Role, TenantMemberResponseDto } from "@/generated/api/model";
 import { getAvatarFallback } from "@/lib/utils";
 import { DeleteTenantMemberDialog } from "./delete-tenant-member-dialog";
+import { MemberProjectsDialog } from "./member-projects-dialog";
 import { TenantMemberDialog } from "./tenant-member-dialog";
 import { useAppStore } from "@/stores/app";
 
@@ -37,6 +38,8 @@ export function ListMembers() {
 
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [editedMember, setEditedMember] =
+    useState<TenantMemberResponseDto | null>(null);
+  const [projectsMember, setProjectsMember] =
     useState<TenantMemberResponseDto | null>(null);
 
   const sortedMembers = [...(members ?? [])].sort(
@@ -117,6 +120,17 @@ export function ListMembers() {
                 {currentUser && currentUser.role === "ADMIN" && (
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      {!isAdmin && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={t("projects.action", { name: displayName })}
+                          onClick={() => setProjectsMember(member)}
+                        >
+                          <FolderKanban aria-hidden />
+                        </Button>
+                      )}
                       <Button
                         type="button"
                         variant="ghost"
@@ -153,6 +167,18 @@ export function ListMembers() {
             if (!open) setSelectedUserId(null);
           }}
           onTenantMemberDeleted={() => refetch()}
+        />
+      )}
+
+      {projectsMember && (
+        <MemberProjectsDialog
+          key={projectsMember.userId}
+          open
+          member={projectsMember}
+          onOpenChange={(open) => {
+            if (!open) setProjectsMember(null);
+          }}
+          onMemberProjectsUpdated={() => refetch()}
         />
       )}
 

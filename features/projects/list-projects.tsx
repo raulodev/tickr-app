@@ -38,16 +38,19 @@ import {
 import { DeleteProjectDialog } from "@/features/projects/delete-project-dialog";
 import { ProjectDialog } from "@/features/projects/project-dialog";
 import { useProjectControllerList } from "@/generated/api";
-import { ProjectResponseDto } from "@/generated/api/model";
+import { ProjectResponseDto, Role } from "@/generated/api/model";
 
 import { getPageItems } from "@/lib/utils";
 import { PAGE_SIZE } from "@/lib/constants";
+import { useAppStore } from "@/stores/app";
 
 export function ListProjects() {
   const t = useTranslations("projects");
   const format = useFormatter();
   const router = useRouter();
   const [page, setPage] = useState(1);
+  const { currentUser } = useAppStore();
+  const isAdmin = currentUser?.role === Role.ADMIN;
   const { data, isPending, isError, refetch } = useProjectControllerList({
     page,
     limit: PAGE_SIZE,
@@ -86,8 +89,9 @@ export function ListProjects() {
                   aria-label={t("viewIssues", { name: project.name })}
                   className="absolute inset-0 z-0 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 />
-                <div className="absolute top-4 right-4 z-10">
-                  <Menubar className="h-auto border-0 p-0">
+                {isAdmin && (
+                  <div className="absolute top-4 right-4 z-10">
+                    <Menubar className="h-auto border-0 p-0">
                     <MenubarMenu>
                       <MenubarTrigger
                         className="size-7 justify-center p-0 text-muted-foreground"
@@ -126,6 +130,7 @@ export function ListProjects() {
                     </MenubarMenu>
                   </Menubar>
                 </div>
+                )}
                 <CardHeader className="pr-14">
                   <CardTitle className="group-hover/card:underline">
                     {project.name}

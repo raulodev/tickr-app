@@ -29,8 +29,10 @@ import type {
   ChangeRoleDto,
   CreateTenantDto,
   CreateTenantResponseDto,
+  MemberProjectsResponseDto,
   TenantMemberResponseDto,
-  TenantOrganizationResponseDto
+  TenantOrganizationResponseDto,
+  UpdateMemberProjectsDto
 } from '../model';
 
 import { customInstance } from '../../../lib/api/axios-instance';
@@ -470,4 +472,152 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getTenantControllerChangeRoleMutationOptions(options), queryClient);
+    }
+    export const tenantControllerGetMemberProjects = (
+    userId: string,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<MemberProjectsResponseDto>(
+      {url: `/api/tenants/current/members/${userId}/projects`, method: 'GET', signal
+    },
+      options);
+    }
+
+
+
+
+export const getTenantControllerGetMemberProjectsQueryKey = (userId: string,) => {
+    return [
+    `/api/tenants/current/members/${userId}/projects`
+    ] as const;
+    }
+
+
+export const getTenantControllerGetMemberProjectsQueryOptions = <TData = Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError = ErrorType<ApiErrorResponseDto>>(userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getTenantControllerGetMemberProjectsQueryKey(userId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>> = ({ signal }) => tenantControllerGetMemberProjects(userId, requestOptions, signal);
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: userId !== null && userId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type TenantControllerGetMemberProjectsQueryResult = NonNullable<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>>
+export type TenantControllerGetMemberProjectsQueryError = ErrorType<ApiErrorResponseDto>
+
+
+export function useTenantControllerGetMemberProjects<TData = Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError = ErrorType<ApiErrorResponseDto>>(
+ userId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>,
+          TError,
+          Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useTenantControllerGetMemberProjects<TData = Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError = ErrorType<ApiErrorResponseDto>>(
+ userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>,
+          TError,
+          Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useTenantControllerGetMemberProjects<TData = Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError = ErrorType<ApiErrorResponseDto>>(
+ userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useTenantControllerGetMemberProjects<TData = Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError = ErrorType<ApiErrorResponseDto>>(
+ userId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tenantControllerGetMemberProjects>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getTenantControllerGetMemberProjectsQueryOptions(userId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const tenantControllerSetMemberProjects = (
+    userId: string,
+    updateMemberProjectsDto: UpdateMemberProjectsDto,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<MemberProjectsResponseDto>(
+      {url: `/api/tenants/current/members/${userId}/projects`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: updateMemberProjectsDto, signal
+    },
+      options);
+    }
+
+
+
+
+export const getTenantControllerSetMemberProjectsMutationKey = () => ['tenantControllerSetMemberProjects'] as const;
+
+export const getTenantControllerSetMemberProjectsMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerSetMemberProjects>>, TError,TenantControllerSetMemberProjectsMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof tenantControllerSetMemberProjects>>, TError,TenantControllerSetMemberProjectsMutationVariables, TContext> => {
+
+const mutationKey = getTenantControllerSetMemberProjectsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof tenantControllerSetMemberProjects>>, TenantControllerSetMemberProjectsMutationVariables> = (props) => {
+          const {userId,data} = props ?? {};
+
+          return  tenantControllerSetMemberProjects(userId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TenantControllerSetMemberProjectsMutationResult = NonNullable<Awaited<ReturnType<typeof tenantControllerSetMemberProjects>>>
+    export type TenantControllerSetMemberProjectsMutationBody = UpdateMemberProjectsDto
+    export type TenantControllerSetMemberProjectsMutationError = ErrorType<ApiErrorResponseDto>
+    export type TenantControllerSetMemberProjectsMutationVariables = {userId: string;data: UpdateMemberProjectsDto}
+
+    export const useTenantControllerSetMemberProjects = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerSetMemberProjects>>, TError,TenantControllerSetMemberProjectsMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof tenantControllerSetMemberProjects>>,
+        TError,
+        TenantControllerSetMemberProjectsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTenantControllerSetMemberProjectsMutationOptions(options), queryClient);
     }
