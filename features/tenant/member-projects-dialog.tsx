@@ -17,6 +17,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import {
+  getTenantControllerGetMemberProjectsQueryKey,
   useProjectControllerList,
   useTenantControllerGetMemberProjects,
   useTenantControllerSetMemberProjects,
@@ -26,6 +27,7 @@ import {
   TenantMemberResponseDto,
 } from "@/generated/api/model";
 import { getMessageError } from "@/lib/utils";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ALL_PROJECTS_LIMIT = 100;
 
@@ -61,6 +63,8 @@ export function MemberProjectsDialog({
   });
   const { mutateAsync: setMemberProjects, isPending: isSaving } =
     useTenantControllerSetMemberProjects();
+  const queryClient = useQueryClient();
+
   const isLoading = isLoadingProjects || isLoadingAssigned;
   const displayName = member.name ?? member.email;
 
@@ -94,6 +98,10 @@ export function MemberProjectsDialog({
       toast.add({
         type: "success",
         description: t("success", { name: displayName }),
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: getTenantControllerGetMemberProjectsQueryKey(member.userId),
       });
 
       if (onMemberProjectsUpdated) {
@@ -137,27 +145,30 @@ export function MemberProjectsDialog({
             <p className="text-sm text-muted-foreground">{t("empty")}</p>
           )}
 
-          {!isLoading && !isAssignedError && projects && projects.data.length > 0 && (
-            <ul className="max-h-64 space-y-2 overflow-y-auto">
-              {projects.data.map((project) => (
-                <li key={project.id}>
-                  <label className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm">
-                    <input
-                      type="checkbox"
-                      className="size-4 accent-primary"
-                      checked={selected.includes(project.id)}
-                      onChange={() => toggleProject(project.id)}
-                      disabled={isSaving}
-                    />
-                    <span className="font-medium">{project.name}</span>
-                    <span className="ml-auto font-mono text-xs text-muted-foreground">
-                      {project.key}
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          )}
+          {!isLoading &&
+            !isAssignedError &&
+            projects &&
+            projects.data.length > 0 && (
+              <ul className="max-h-64 space-y-2 overflow-y-auto">
+                {projects.data.map((project) => (
+                  <li key={project.id}>
+                    <label className="flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm">
+                      <input
+                        type="checkbox"
+                        className="size-4 accent-primary"
+                        checked={selected.includes(project.id)}
+                        onChange={() => toggleProject(project.id)}
+                        disabled={isSaving}
+                      />
+                      <span className="font-medium">{project.name}</span>
+                      <span className="ml-auto font-mono text-xs text-muted-foreground">
+                        {project.key}
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
 
           <DialogFooter>
             <Button
