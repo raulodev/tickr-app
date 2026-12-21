@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { IssueDescriptionEditor } from "@/features/issues/issue-description-editor";
+import { IssueSubtasks } from "@/features/issues/issue-subtasks";
 import {
   ISSUE_LABELS,
   IssueLabelBadge,
@@ -341,6 +342,10 @@ export function IssueDialog({ open, onOpenChange, projectId, issue }: Props) {
               )}
             />
           </div>
+
+          {isEditing && issue?.id && (
+            <IssueSubtasks key={issue.id} issueId={issue.id} />
+          )}
 
           {isEditing && (
             <div className="space-y-2">

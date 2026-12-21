@@ -5,4 +5,5 @@ export * from './health/health';
 export * from './issues/issues';
 export * from './metrics/metrics';
 export * from './projects/projects';
+export * from './subtasks/subtasks';
 export * from './tenants/tenants';

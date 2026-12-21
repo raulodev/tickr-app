@@ -363,6 +363,25 @@
         "label": "Paginación del historial"
       }
     },
+    "subtasks": {
+      "title": "Subtareas",
+      "loading": "Cargando subtareas...",
+      "error": "No se pudieron cargar las subtareas. Inténtalo de nuevo.",
+      "empty": "Todavía no hay subtareas",
+      "placeholder": "Añade una subtarea",
+      "add": "Añadir",
+      "toggle": "Marcar {content} como completada",
+      "edit": "Editar la subtarea {content}",
+      "editLabel": "Editar subtarea",
+      "remove": "Eliminar la subtarea {content}",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "created": "Subtarea añadida",
+      "updated": "Subtarea actualizada",
+      "removed": "Subtarea eliminada",
+      "failed": "No se pudo guardar la subtarea. Inténtalo de nuevo.",
+      "removeFailed": "No se pudo eliminar la subtarea. Inténtalo de nuevo."
+    },
     "pagination": {
       "label": "Paginación de issues",
       "previous": "Anterior",

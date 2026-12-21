@@ -363,6 +363,25 @@
         "label": "History pagination"
       }
     },
+    "subtasks": {
+      "title": "Subtasks",
+      "loading": "Loading subtasks...",
+      "error": "Could not load the subtasks. Please try again.",
+      "empty": "No subtasks yet",
+      "placeholder": "Add a subtask",
+      "add": "Add",
+      "toggle": "Mark {content} as completed",
+      "edit": "Edit subtask {content}",
+      "editLabel": "Edit subtask",
+      "remove": "Delete subtask {content}",
+      "save": "Save",
+      "cancel": "Cancel",
+      "created": "Subtask added",
+      "updated": "Subtask updated",
+      "removed": "Subtask deleted",
+      "failed": "Could not save the subtask. Please try again.",
+      "removeFailed": "Could not delete the subtask. Please try again."
+    },
     "pagination": {
       "label": "Issues pagination",
       "previous": "Previous",
