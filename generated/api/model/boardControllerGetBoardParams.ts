@@ -6,8 +6,8 @@
  */
 
 export type BoardControllerGetBoardParams = {
-  /** Sprint que se muestra. Sin valor, el sprint de hoy. */
+  /** Sprint that is shown. Without a value, today's sprint. */
   sprintId?: string;
-  /** Muestra solo las tareas de este responsable. */
+  /** Shows only the tasks of this assignee. */
   assigneeId?: string;
 };

@@ -6,11 +6,11 @@
  */
 
 export interface BoardWipDto {
-  /** Tarjetas en columnas activas */
+  /** Cards in active columns */
   count: number;
   limit: number;
-  /** Hay aviso: se acerca al límite */
+  /** Warning: the limit is close */
   nearLimit: boolean;
-  /** Se alcanzó el límite */
+  /** The limit was reached */
   atLimit: boolean;
 }

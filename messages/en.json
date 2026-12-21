@@ -363,6 +363,25 @@
         "label": "History pagination"
       }
     },
+    "subtasks": {
+      "title": "Subtasks",
+      "loading": "Loading subtasks...",
+      "error": "Could not load the subtasks. Please try again.",
+      "empty": "No subtasks yet",
+      "placeholder": "Add a subtask",
+      "add": "Add",
+      "toggle": "Mark {content} as completed",
+      "edit": "Edit subtask {content}",
+      "editLabel": "Edit subtask",
+      "remove": "Delete subtask {content}",
+      "save": "Save",
+      "cancel": "Cancel",
+      "created": "Subtask added",
+      "updated": "Subtask updated",
+      "removed": "Subtask deleted",
+      "failed": "Could not save the subtask. Please try again.",
+      "removeFailed": "Could not delete the subtask. Please try again."
+    },
     "pagination": {
       "label": "Issues pagination",
       "previous": "Previous",
@@ -431,6 +450,19 @@
       "close": "Close"
     }
   },
+  "boards": {
+    "title": "Boards",
+    "loading": "Loading boards...",
+    "error": "Could not load the boards. Please try again.",
+    "empty": "No projects yet",
+    "open": "Open the board of {name}",
+    "sprint": "{name} · {state}",
+    "noSprint": "No sprint",
+    "planned": "Planned",
+    "active": "In progress",
+    "completed": "Finished",
+    "issues": "{count, plural, =0 {No issues} one {# issue} other {# issues}}"
+  },
   "tenant": {
     "add": "Add",
     "dialog": {
@@ -481,6 +513,18 @@
         "confirm": "Remove",
         "success": "Member removed",
         "failed": "Could not remove the member. Please try again."
+      },
+      "projects": {
+        "action": "Manage projects of {name}",
+        "title": "Project access",
+        "description": "Choose the projects {name} can access in the organization.",
+        "loading": "Loading projects...",
+        "error": "Could not load the project access. Please try again.",
+        "empty": "No projects yet",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "success": "Project access updated for {name}",
+        "failed": "Could not update the project access. Please try again."
       }
     }
   },
@@ -498,6 +542,7 @@
   "AppSidebar": {
     "home": "Home",
     "projects": "Projects",
+    "boards": "Boards",
     "members": "Members"
   },
   "OrganizationSwitcher": {

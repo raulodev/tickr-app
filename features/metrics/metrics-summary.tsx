@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useMetricsControllerSummary } from "@/generated/api";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 
 const WINDOW_DAYS = 7;
 const STALLED_DAYS = 7;
@@ -53,25 +54,29 @@ export function MetricsSummary() {
         {t("subtitle", { days: data.window.days })}
       </p>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2">
         <Card>
           <CardHeader className="gap-1">
             <CardDescription>{t("status.title")}</CardDescription>
             <CardTitle className="text-2xl">{data.issues.total}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
-            {statusItems.map((item) => (
-              <div key={item.key} className="flex justify-between gap-2">
-                <span className="text-muted-foreground">
-                  {t(`status.${item.key}`)}
-                </span>
-                <span className="font-medium">
-                  {item.key === "completionRate"
-                    ? t("percent", { value: value(item.value) })
-                    : value(item.value)}
-                </span>
-              </div>
-            ))}
+            <Table>
+              <TableBody>
+                {statusItems.map((item) => (
+                  <TableRow key={item.key}>
+                    <TableCell className="font-medium">
+                      {t(`status.${item.key}`)}
+                    </TableCell>
+                    <TableCell>
+                      {item.key === "completionRate"
+                        ? t("percent", { value: value(item.value) })
+                        : value(item.value)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </CardContent>
         </Card>
 
@@ -83,22 +88,28 @@ export function MetricsSummary() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">{t("risk.urgent")}</span>
-              <span className="font-medium">{data.risk.urgentOpen}</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">
-                {t("risk.unassigned")}
-              </span>
-              <span className="font-medium">{data.risk.unassignedOpen}</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">
-                {t("risk.stalled", { days: data.window.stalledDays })}
-              </span>
-              <span className="font-medium">{data.risk.stalledOpen}</span>
-            </div>
+            <Table>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("risk.urgent")}
+                  </TableCell>
+                  <TableCell>{data.risk.urgentOpen}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("risk.unassigned")}
+                  </TableCell>
+                  <TableCell>{data.risk.unassignedOpen}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("risk.stalled", { days: data.window.stalledDays })}
+                  </TableCell>
+                  <TableCell>{data.risk.stalledOpen}</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </CardContent>
         </Card>
 
@@ -112,18 +123,26 @@ export function MetricsSummary() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">{t("flow.created")}</span>
-              <span className="font-medium">{data.flow.created}</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">{t("flow.closed")}</span>
-              <span className="font-medium">{data.flow.closed}</span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">{t("flow.net")}</span>
-              <span className="font-medium">{data.flow.net}</span>
-            </div>
+            <Table>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("flow.created")}
+                  </TableCell>
+                  <TableCell>{data.flow.created}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("flow.closed")}
+                  </TableCell>
+                  <TableCell>{data.flow.closed}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">{t("flow.net")}</TableCell>
+                  <TableCell>{data.flow.net}</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </CardContent>
         </Card>
 
@@ -132,72 +151,84 @@ export function MetricsSummary() {
             <CardDescription>{t("timing.title")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1 text-sm">
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">
-                {t("timing.resolution")}
-              </span>
-              <span className="font-medium">
-                {data.timing.avgResolutionHours === null
-                  ? "—"
-                  : t("hours", { value: data.timing.avgResolutionHours })}
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">
-                {t("timing.inProgress")}
-              </span>
-              <span className="font-medium">
-                {data.timing.avgTimeInProgressHours === null
-                  ? "—"
-                  : t("hours", { value: data.timing.avgTimeInProgressHours })}
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">
-                {t("timing.backlog")}
-              </span>
-              <span className="font-medium">
-                {data.timing.avgBacklogAgeDays === null
-                  ? "—"
-                  : t("days", { value: data.timing.avgBacklogAgeDays })}
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-muted-foreground">
-                {t("timing.oldest")}
-              </span>
-              <span className="font-medium">
-                {data.timing.oldestOpenAgeDays === null
-                  ? "—"
-                  : t("days", { value: data.timing.oldestOpenAgeDays })}
-              </span>
-            </div>
+            <Table>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("timing.resolution")}
+                  </TableCell>
+                  <TableCell>
+                    {data.timing.avgResolutionHours === null
+                      ? "—"
+                      : t("hours", { value: data.timing.avgResolutionHours })}
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("timing.inProgress")}
+                  </TableCell>
+                  <TableCell>
+                    {data.timing.avgTimeInProgressHours === null
+                      ? "—"
+                      : t("hours", {
+                          value: data.timing.avgTimeInProgressHours,
+                        })}
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("timing.backlog")}
+                  </TableCell>
+                  <TableCell>
+                    {data.timing.avgBacklogAgeDays === null
+                      ? "—"
+                      : t("days", { value: data.timing.avgBacklogAgeDays })}
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">
+                    {t("timing.oldest")}
+                  </TableCell>
+                  <TableCell>
+                    {data.timing.oldestOpenAgeDays === null
+                      ? "—"
+                      : t("days", { value: data.timing.oldestOpenAgeDays })}
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </CardContent>
         </Card>
 
-        <Card className="xl:col-span-1 sm:col-span-2">
+        <Card className="sm:col-span-2">
           <CardHeader className="gap-1">
             <CardDescription>{t("projects.title")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
-            {data.workload.byProject.length === 0 && (
+            {data.workload.byProject.length === 0 ? (
               <p className="text-muted-foreground">{t("projects.empty")}</p>
+            ) : (
+              <Table>
+                <TableBody>
+                  {data.workload.byProject.slice(0, 5).map((project) => (
+                    <TableRow key={project.projectId}>
+                      <TableCell className="font-medium">
+                        {project.name}
+                      </TableCell>
+                      <TableCell>
+                        {t("projects.counts", {
+                          open:
+                            project.open +
+                            project.inProgress +
+                            project.toVerify,
+                          total: project.total,
+                        })}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             )}
-            {data.workload.byProject.slice(0, 5).map((project) => (
-              <div
-                key={project.projectId}
-                className="flex justify-between gap-2"
-              >
-                <span className="truncate">{project.name}</span>
-                <span className="shrink-0 text-muted-foreground">
-                  {t("projects.counts", {
-                    open:
-                      project.open + project.inProgress + project.toVerify,
-                    total: project.total,
-                  })}
-                </span>
-              </div>
-            ))}
           </CardContent>
         </Card>
       </div>
