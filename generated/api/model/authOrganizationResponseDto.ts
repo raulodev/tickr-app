@@ -11,4 +11,5 @@ export interface AuthOrganizationResponseDto {
   name: string;
   slug: string;
   role: Role;
+  pinned: boolean;
 }

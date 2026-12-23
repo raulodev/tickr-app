@@ -283,8 +283,8 @@
       "status": "Estado",
       "assignee": "Responsable",
       "assigneePlaceholder": "Selecciona un miembro",
-    "labels": "Etiquetas",
-    "labelsPlaceholder": "Selecciona etiquetas",
+      "labels": "Etiquetas",
+      "labelsPlaceholder": "Selecciona etiquetas",
       "cancel": "Cancelar",
       "submit": "Crear issue",
       "success": "Issue {key} creado",
@@ -357,7 +357,7 @@
         "STATUS_CHANGED": "Estado cambiado",
         "PRIORITY_CHANGED": "Prioridad cambiada",
         "ASSIGNEE_CHANGED": "Responsable cambiado",
-    "LABELS_CHANGED": "Etiquetas cambiadas"
+        "LABELS_CHANGED": "Etiquetas cambiadas"
       },
       "pagination": {
         "label": "Paginación del historial"
@@ -474,7 +474,8 @@
       "name": "Nombre"
     },
     "validation": {
-      "name": "El nombre es requerido"
+      "name": "El nombre es requerido",
+      "nameMin": "El nombre debe tener al menos 2 caracteres"
     },
     "members": {
       "title": "Miembros",
@@ -526,6 +527,22 @@
         "success": "Acceso a proyectos actualizado para {name}",
         "failed": "No se pudo actualizar el acceso a proyectos. Inténtalo de nuevo."
       }
+    },
+    "rename": {
+      "title": "Renombrar organización",
+      "description": "El nuevo nombre será visible para todos los miembros de la organización.",
+      "submit": "Guardar cambios",
+      "cancel": "Cancelar",
+      "success": "Organización renombrada",
+      "failed": "No se pudo renombrar la organización. Inténtalo de nuevo."
+    },
+    "delete": {
+      "title": "Eliminar organización",
+      "description": "La organización {name} y todos sus proyectos, incidencias y miembros se eliminarán. Esta acción no se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar organización",
+      "success": "Organización eliminada",
+      "failed": "No se pudo eliminar la organización. Inténtalo de nuevo."
     }
   },
   "LanguageSwitcher": {
@@ -550,6 +567,11 @@
     "MEMBER": "Miembro",
     "organizations": "Organizaciones",
     "addOrg": "Agregar organización",
-    "switchFailed": "No se pudo cambiar de organización. Inténtalo de nuevo."
+    "switchFailed": "No se pudo cambiar de organización. Inténtalo de nuevo.",
+    "pinAction": "Fijar {name}",
+    "unpinAction": "Dejar de fijar {name}",
+    "pinFailed": "No se pudo actualizar la organización fijada. Inténtalo de nuevo.",
+    "renameOrg": "Renombrar organización",
+    "deleteOrg": "Eliminar organización"
   }
 }
