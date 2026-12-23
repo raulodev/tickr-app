@@ -29,10 +29,13 @@ import type {
   ChangeRoleDto,
   CreateTenantDto,
   CreateTenantResponseDto,
+  DeleteTenantResponseDto,
   MemberProjectsResponseDto,
+  SetTenantPinnedDto,
   TenantMemberResponseDto,
   TenantOrganizationResponseDto,
-  UpdateMemberProjectsDto
+  UpdateMemberProjectsDto,
+  UpdateTenantDto
 } from '../model';
 
 import { customInstance } from '../../../lib/api/axios-instance';
@@ -205,7 +208,189 @@ export function useTenantControllerList<TData = Awaited<ReturnType<typeof tenant
 
 
 
-export const tenantControllerListMembers = (
+export const tenantControllerRename = (
+    updateTenantDto: UpdateTenantDto,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<TenantOrganizationResponseDto>(
+      {url: `/api/tenants/current`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: updateTenantDto, signal
+    },
+      options);
+    }
+
+
+
+
+export const getTenantControllerRenameMutationKey = () => ['tenantControllerRename'] as const;
+
+export const getTenantControllerRenameMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerRename>>, TError,TenantControllerRenameMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof tenantControllerRename>>, TError,TenantControllerRenameMutationVariables, TContext> => {
+
+const mutationKey = getTenantControllerRenameMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof tenantControllerRename>>, TenantControllerRenameMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  tenantControllerRename(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TenantControllerRenameMutationResult = NonNullable<Awaited<ReturnType<typeof tenantControllerRename>>>
+    export type TenantControllerRenameMutationBody = UpdateTenantDto
+    export type TenantControllerRenameMutationError = ErrorType<ApiErrorResponseDto>
+    export type TenantControllerRenameMutationVariables = {data: UpdateTenantDto}
+
+    export const useTenantControllerRename = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerRename>>, TError,TenantControllerRenameMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof tenantControllerRename>>,
+        TError,
+        TenantControllerRenameMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTenantControllerRenameMutationOptions(options), queryClient);
+    }
+    export const tenantControllerRemove = (
+
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<DeleteTenantResponseDto>(
+      {url: `/api/tenants/current`, method: 'DELETE', signal
+    },
+      options);
+    }
+
+
+
+
+export const getTenantControllerRemoveMutationKey = () => ['tenantControllerRemove'] as const;
+
+export const getTenantControllerRemoveMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerRemove>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof tenantControllerRemove>>, TError,void, TContext> => {
+
+const mutationKey = getTenantControllerRemoveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof tenantControllerRemove>>, void> = () => {
+
+
+          return  tenantControllerRemove(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TenantControllerRemoveMutationResult = NonNullable<Awaited<ReturnType<typeof tenantControllerRemove>>>
+
+    export type TenantControllerRemoveMutationError = ErrorType<ApiErrorResponseDto>
+
+
+    export const useTenantControllerRemove = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerRemove>>, TError,void, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof tenantControllerRemove>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getTenantControllerRemoveMutationOptions(options), queryClient);
+    }
+    export const tenantControllerSetPinned = (
+    tenantId: string,
+    setTenantPinnedDto: SetTenantPinnedDto,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<TenantOrganizationResponseDto>(
+      {url: `/api/tenants/${tenantId}/pinned`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: setTenantPinnedDto, signal
+    },
+      options);
+    }
+
+
+
+
+export const getTenantControllerSetPinnedMutationKey = () => ['tenantControllerSetPinned'] as const;
+
+export const getTenantControllerSetPinnedMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerSetPinned>>, TError,TenantControllerSetPinnedMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof tenantControllerSetPinned>>, TError,TenantControllerSetPinnedMutationVariables, TContext> => {
+
+const mutationKey = getTenantControllerSetPinnedMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof tenantControllerSetPinned>>, TenantControllerSetPinnedMutationVariables> = (props) => {
+          const {tenantId,data} = props ?? {};
+
+          return  tenantControllerSetPinned(tenantId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TenantControllerSetPinnedMutationResult = NonNullable<Awaited<ReturnType<typeof tenantControllerSetPinned>>>
+    export type TenantControllerSetPinnedMutationBody = SetTenantPinnedDto
+    export type TenantControllerSetPinnedMutationError = ErrorType<ApiErrorResponseDto>
+    export type TenantControllerSetPinnedMutationVariables = {tenantId: string;data: SetTenantPinnedDto}
+
+    export const useTenantControllerSetPinned = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tenantControllerSetPinned>>, TError,TenantControllerSetPinnedMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof tenantControllerSetPinned>>,
+        TError,
+        TenantControllerSetPinnedMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTenantControllerSetPinnedMutationOptions(options), queryClient);
+    }
+    export const tenantControllerListMembers = (
 
  options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
 ) => {

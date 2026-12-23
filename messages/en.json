@@ -283,8 +283,8 @@
       "status": "Status",
       "assignee": "Assignee",
       "assigneePlaceholder": "Select a member",
-    "labels": "Labels",
-    "labelsPlaceholder": "Select labels",
+      "labels": "Labels",
+      "labelsPlaceholder": "Select labels",
       "cancel": "Cancel",
       "submit": "Create issue",
       "success": "Issue {key} created",
@@ -357,7 +357,7 @@
         "STATUS_CHANGED": "Status changed",
         "PRIORITY_CHANGED": "Priority changed",
         "ASSIGNEE_CHANGED": "Assignee changed",
-    "LABELS_CHANGED": "Labels changed"
+        "LABELS_CHANGED": "Labels changed"
       },
       "pagination": {
         "label": "History pagination"
@@ -474,7 +474,8 @@
       "name": "Name"
     },
     "validation": {
-      "name": "The name is required"
+      "name": "The name is required",
+      "nameMin": "The name must be at least 2 characters long"
     },
     "members": {
       "title": "Members",
@@ -526,6 +527,22 @@
         "success": "Project access updated for {name}",
         "failed": "Could not update the project access. Please try again."
       }
+    },
+    "rename": {
+      "title": "Rename organization",
+      "description": "The new name will be visible to all members of the organization.",
+      "submit": "Save changes",
+      "cancel": "Cancel",
+      "success": "Organization renamed",
+      "failed": "Could not rename the organization. Please try again."
+    },
+    "delete": {
+      "title": "Delete organization",
+      "description": "The organization {name} and all its projects, issues and members will be deleted. This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete organization",
+      "success": "Organization deleted",
+      "failed": "Could not delete the organization. Please try again."
     }
   },
   "LanguageSwitcher": {
@@ -550,6 +567,11 @@
     "MEMBER": "Member",
     "organizations": "Organizations",
     "addOrg": "Add Organization",
-    "switchFailed": "Could not switch organization. Please try again."
+    "switchFailed": "Could not switch organization. Please try again.",
+    "pinAction": "Pin {name}",
+    "unpinAction": "Unpin {name}",
+    "pinFailed": "Could not update the pinned organization. Please try again.",
+    "renameOrg": "Rename organization",
+    "deleteOrg": "Delete organization"
   }
 }

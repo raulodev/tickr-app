@@ -1,7 +1,15 @@
 "use client";
 
-import { ChevronsUpDown, Plus } from "lucide-react";
+import {
+  ChevronsUpDown,
+  Pencil,
+  Pin,
+  PinOff,
+  Plus,
+  Trash2,
+} from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,14 +25,18 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
+import { DeleteTenantDialog } from "@/features/tenant/delete-tenant-dialog";
+import { RenameTenantDialog } from "@/features/tenant/rename-tenant-dialog";
 import { TenantDialog } from "@/features/tenant/tenant-dialog";
 
 import { toast } from "@/components/ui/toast";
 import { setAuthCookies } from "@/lib/cookies";
 import {
+  getTenantControllerListQueryKey,
   useAuthControllerMe,
   useAuthControllerSwitchTenant,
   useTenantControllerList,
+  useTenantControllerSetPinned,
 } from "@/generated/api";
 import type {
   ApiErrorResponseDto,
@@ -35,7 +47,7 @@ import logo from "@/public/logo.webp";
 import { useAppStore } from "@/stores/app";
 import { useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -46,6 +58,7 @@ const EMPTY_TENANT: TenantOrganizationResponseDto = {
   name: "",
   role: "ADMIN",
   slug: "",
+  pinned: false,
 };
 
 /**
@@ -67,11 +80,14 @@ export function OrganizationSwitcher() {
   const router = useRouter();
   const { isMobile } = useSidebar();
   const [isTenantDialogOpen, setIsTenantDialogOpen] = useState(false);
+  const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   const queryClient = useQueryClient();
   const { data: tenants, refetch: refetchTenants } = useTenantControllerList();
   const { data: me } = useAuthControllerMe();
   const { mutateAsync } = useAuthControllerSwitchTenant();
+  const { mutateAsync: setPinned } = useTenantControllerSetPinned();
   const { data: session } = useSession();
   const setCurrentUser = useAppStore((state) => state.setCurrentUser);
 
@@ -121,6 +137,41 @@ export function OrganizationSwitcher() {
     }
   }
 
+  async function onTogglePin(tenant: TenantOrganizationResponseDto) {
+    try {
+      await setPinned({
+        tenantId: tenant.id,
+        data: { pinned: !tenant.pinned },
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: getTenantControllerListQueryKey(),
+      });
+    } catch (error) {
+      if (!isAxiosError<ApiErrorResponseDto>(error)) throw error;
+
+      toast.add({
+        type: "error",
+        description: t("pinFailed"),
+        priority: "high",
+      });
+    }
+  }
+
+  async function onTenantDeleted(accessToken: string | null) {
+    if (accessToken) {
+      // La organización actual ya no existe: el token nuevo apunta a la
+      // siguiente organización del usuario.
+      setAuthCookies(accessToken);
+      await queryClient.invalidateQueries();
+      router.refresh();
+      return;
+    }
+
+    // El usuario se quedó sin organizaciones: al iniciar sesión se crea una nueva.
+    await signOut({ callbackUrl: "/login" });
+  }
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -153,13 +204,31 @@ export function OrganizationSwitcher() {
             </DropdownMenuItem>
 
             {tenants?.map((item) => (
-              <DropdownMenuItem
-                className="gap-2 p-2"
-                key={item.id}
-                onClick={() => onChangeTenant(item.id)}
-              >
-                {item.name}
-              </DropdownMenuItem>
+              <div key={item.id} className="flex items-center gap-1">
+                <DropdownMenuItem
+                  className="flex-1 gap-2 p-2"
+                  onClick={() => onChangeTenant(item.id)}
+                >
+                  <span className="truncate">{item.name}</span>
+                </DropdownMenuItem>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t(
+                    item.pinned ? "unpinAction" : "pinAction",
+                    { name: item.name },
+                  )}
+                  aria-pressed={item.pinned}
+                  onClick={() => void onTogglePin(item)}
+                >
+                  {item.pinned ? (
+                    <Pin aria-hidden className="fill-current text-primary" />
+                  ) : (
+                    <PinOff aria-hidden />
+                  )}
+                </Button>
+              </div>
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -173,6 +242,25 @@ export function OrganizationSwitcher() {
                 {t("addOrg")}
               </div>
             </DropdownMenuItem>
+            {currentTenant.id && currentTenant.role === "ADMIN" && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  className="gap-2 p-2"
+                  onClick={() => setIsRenameDialogOpen(true)}
+                >
+                  <Pencil className="size-4" aria-hidden />
+                  {t("renameOrg")}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="gap-2 p-2"
+                  onClick={() => setIsDeleteDialogOpen(true)}
+                >
+                  <Trash2 className="size-4 text-destructive" aria-hidden />
+                  {t("deleteOrg")}
+                </DropdownMenuItem>
+              </>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
         <TenantDialog
@@ -182,6 +270,26 @@ export function OrganizationSwitcher() {
             await refetchTenants();
           }}
         />
+        {isRenameDialogOpen && (
+          <RenameTenantDialog
+            key={currentTenant.id}
+            open={isRenameDialogOpen}
+            onOpenChange={setIsRenameDialogOpen}
+            tenant={currentTenant}
+            onTenantRenamed={() => {
+              void queryClient.invalidateQueries();
+              router.refresh();
+            }}
+          />
+        )}
+        {isDeleteDialogOpen && (
+          <DeleteTenantDialog
+            open={isDeleteDialogOpen}
+            onOpenChange={setIsDeleteDialogOpen}
+            tenantName={currentTenant.name}
+            onTenantDeleted={onTenantDeleted}
+          />
+        )}
       </SidebarMenuItem>
     </SidebarMenu>
   );

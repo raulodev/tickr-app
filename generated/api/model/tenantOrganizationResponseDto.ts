@@ -11,4 +11,5 @@ export interface TenantOrganizationResponseDto {
   name: string;
   slug: string;
   role: Role;
+  pinned: boolean;
 }
