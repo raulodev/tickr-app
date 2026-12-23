@@ -174,6 +174,7 @@ export function MemberProjectsDialog({
             <Button
               type="button"
               disabled={isSaving}
+              variant="outline"
               onClick={() => handleOpenChange(false)}
             >
               {t("cancel")}
