@@ -573,5 +573,22 @@
     "pinFailed": "No se pudo actualizar la organización fijada. Inténtalo de nuevo.",
     "renameOrg": "Renombrar organización",
     "deleteOrg": "Eliminar organización"
+  },
+  "oauth": {
+    "consent": {
+      "title": "Autorizar acceso",
+      "description": "{client} solicita acceder a tu organización de Tickr mediante MCP.",
+      "signIn": "Inicia sesión con GitHub para continuar",
+      "signInHint": "Debes iniciar sesión antes de autorizar a este cliente.",
+      "signedInAs": "Sesión iniciada como {email}",
+      "scopeLabel": "Permiso",
+      "scopeMcp": "Leer y actualizar issues, comentarios, proyectos y métricas",
+      "resourceLabel": "Recurso",
+      "approve": "Permitir acceso",
+      "deny": "Denegar",
+      "loading": "Cargando solicitud de autorización...",
+      "error": "No se pudo procesar la solicitud de autorización. Inténtalo de nuevo.",
+      "invalid": "La solicitud de autorización no es válida o ha caducado."
+    }
   }
 }
