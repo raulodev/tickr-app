@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_PATHS = ["/login", "/oauth/consent"];
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

@@ -573,5 +573,22 @@
     "pinFailed": "Could not update the pinned organization. Please try again.",
     "renameOrg": "Rename organization",
     "deleteOrg": "Delete organization"
+  },
+  "oauth": {
+    "consent": {
+      "title": "Authorize access",
+      "description": "{client} is asking to access your Tickr organization through MCP.",
+      "signIn": "Sign in with GitHub to continue",
+      "signInHint": "You must sign in before you can authorize this client.",
+      "signedInAs": "Signed in as {email}",
+      "scopeLabel": "Permission",
+      "scopeMcp": "Read and update issues, comments, projects and metrics",
+      "resourceLabel": "Resource",
+      "approve": "Allow access",
+      "deny": "Deny",
+      "loading": "Loading authorization request...",
+      "error": "Could not process the authorization request. Please try again.",
+      "invalid": "The authorization request is not valid or has expired."
+    }
   }
 }
