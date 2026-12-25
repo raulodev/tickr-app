@@ -581,6 +581,7 @@
       "signIn": "Inicia sesión con GitHub para continuar",
       "signInHint": "Debes iniciar sesión antes de autorizar a este cliente.",
       "signedInAs": "Sesión iniciada como {email}",
+      "clientHostLabel": "Host del cliente",
       "scopeLabel": "Permiso",
       "scopeMcp": "Leer y actualizar issues, comentarios, proyectos y métricas",
       "resourceLabel": "Recurso",
