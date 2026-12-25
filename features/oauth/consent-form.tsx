@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 interface AuthorizationContext {
   clientId: string;
   clientName: string;
+  clientHost?: string | null;
   redirectUri: string;
   scope: string;
   scopes: string[];
@@ -142,6 +143,14 @@ export function ConsentForm() {
           {t("signedInAs", { email: session.user.email })}
         </p>
         <dl className="space-y-2 text-sm">
+          {context.clientHost && (
+            <div>
+              <dt className="font-medium">{t("clientHostLabel")}</dt>
+              <dd className="break-all text-muted-foreground">
+                {context.clientHost}
+              </dd>
+            </div>
+          )}
           <div>
             <dt className="font-medium">{t("scopeLabel")}</dt>
             <dd className="text-muted-foreground">

@@ -581,6 +581,7 @@
       "signIn": "Sign in with GitHub to continue",
       "signInHint": "You must sign in before you can authorize this client.",
       "signedInAs": "Signed in as {email}",
+      "clientHostLabel": "Client host",
       "scopeLabel": "Permission",
       "scopeMcp": "Read and update issues, comments, projects and metrics",
       "resourceLabel": "Resource",
