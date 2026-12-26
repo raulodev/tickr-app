@@ -43,6 +43,8 @@ const MCP_POINTS = ["oauth", "clients", "permissions", "confirm"] as const;
 
 const MCP_TOOLS = ["read", "write", "prompt"] as const;
 
+const MCP_ENDPOINT = `${(process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "")}/mcp`;
+
 const STEPS = ["signIn", "project", "invite", "assistant"] as const;
 
 const POINTS = ["work", "mcp", "github", "free"] as const;
@@ -330,7 +332,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
                 <span>{t("mcp.endpointLabel")}</span>
                 <code className="rounded bg-background px-2 py-0.5 font-mono text-foreground ring-1 ring-foreground/10">
-                  {t("mcp.endpointValue")}
+                  {MCP_ENDPOINT}
                 </code>
               </div>
             </div>

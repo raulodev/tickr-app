@@ -57,7 +57,6 @@
         "prompt": "Recursos y prompts para abrir un proyecto o redactar una respuesta a un issue."
       },
       "endpointLabel": "Endpoint MCP",
-      "endpointValue": "/mcp",
       "preview": {
         "title": "Asistente de IA",
         "prompt": "Crea un bug en TICK para el fallo de redirección de GitHub y asígnalo a Ana.",

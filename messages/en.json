@@ -57,7 +57,6 @@
         "prompt": "Resources and prompts to open a project or draft a reply to an issue."
       },
       "endpointLabel": "MCP endpoint",
-      "endpointValue": "/mcp",
       "preview": {
         "title": "AI assistant",
         "prompt": "Create a bug in TICK for the GitHub redirect failure and assign it to Ana.",
