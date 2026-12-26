@@ -63,10 +63,10 @@ function Backdrop() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] overflow-hidden"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-190 overflow-hidden"
     >
       <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_0%,var(--muted),transparent_70%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] mask-[radial-gradient(60%_45%_at_50%_0%,black,transparent)] bg-[size:64px_64px] opacity-50" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] mask-[radial-gradient(60%_45%_at_50%_0%,black,transparent)] bg-size-[64px_64px] opacity-50" />
     </div>
   );
 }
@@ -82,9 +82,7 @@ function BoardPreview() {
           <span className="size-2 rounded-full bg-muted-foreground/30" />
           <span className="size-2 rounded-full bg-muted-foreground/30" />
         </span>
-        <span className="ml-1 text-xs text-muted-foreground">
-          {t("title")}
-        </span>
+        <span className="ml-1 text-xs text-muted-foreground">{t("title")}</span>
       </div>
 
       <div className="grid grid-cols-3 gap-2 p-2 sm:gap-3 sm:p-3">
@@ -200,10 +198,7 @@ export default function Home() {
             </div>
             <ModeToggle />
             {isSignedIn ? (
-              <Button
-                nativeButton={false}
-                render={<Link href="/dashboard" />}
-              >
+              <Button nativeButton={false} render={<Link href="/dashboard" />}>
                 <LayoutDashboard aria-hidden />
                 <span className="max-sm:sr-only">{t("nav.dashboard")}</span>
               </Button>
@@ -253,7 +248,9 @@ export default function Home() {
               <ArrowRight aria-hidden />
             </Button>
           )}
-          <span className="text-xs text-muted-foreground">{t("hero.note")}</span>
+          <span className="text-xs text-muted-foreground">
+            {t("hero.note")}
+          </span>
         </div>
       </section>
 
@@ -417,7 +414,13 @@ export default function Home() {
       <footer className="mt-auto border-t">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
-            <Image src={logo} alt="" width={20} height={20} className="size-5" />
+            <Image
+              src={logo}
+              alt=""
+              width={20}
+              height={20}
+              className="size-5"
+            />
             <span>{t("footer.tagline")}</span>
           </div>
           <span>&copy; {new Date().getFullYear()} Tickr</span>

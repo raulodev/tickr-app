@@ -137,7 +137,11 @@
       "welcome": "Bienvenido de nuevo, {name}"
     },
     "metrics": {
+      "title": "Resumen de métricas",
       "subtitle": "Resumen de los últimos {days} días.",
+      "kpi": {
+        "total": "Issues totales"
+      },
       "loading": "Cargando métricas...",
       "error": "No se pudieron cargar las métricas. Inténtalo de nuevo.",
       "retry": "Reintentar",
