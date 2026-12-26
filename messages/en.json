@@ -5,27 +5,67 @@
       "dashboard": "Dashboard"
     },
     "hero": {
-      "badge": "Issue tracking, without the noise",
+      "badge": "Issue tracking, with an MCP server for your AI assistant",
       "title": "Keep your team's work in one place",
-      "description": "Tickr brings projects, issues and people together, so everyone knows what to pick up next.",
+      "description": "Tickr brings projects, issues and people together, with an MCP server for your AI assistant, so everyone knows what to pick up next.",
       "signIn": "Continue with GitHub",
       "dashboard": "Open dashboard",
       "note": "Free to start. Sign in with your GitHub account."
     },
     "features": {
       "title": "Built for small teams",
-      "description": "Everything you need to plan the work and keep it moving.",
+      "description": "Plan the work, follow its progress and keep access under control.",
       "projects": {
         "title": "Projects with keys",
         "description": "Group issues by project and give each one a short key that keeps references easy to read."
       },
-      "members": {
-        "title": "Organizations and roles",
-        "description": "Invite your teammates to an organization and choose who administers it."
+      "access": {
+        "title": "Project-level permissions",
+        "description": "Administrators see every project. Members only see the projects assigned to them."
       },
       "issues": {
         "title": "Issues in context",
-        "description": "See how much work each project holds before deciding where to spend the day."
+        "description": "Follow status, priority, labels, assignee, comments, subtasks and the full change history of each issue."
+      },
+      "boards": {
+        "title": "Agile boards and sprints",
+        "description": "Plan sprints, move cards across columns, pull work from the backlog and watch the work-in-progress limit."
+      },
+      "metrics": {
+        "title": "Metrics that answer questions",
+        "description": "See issue flow, resolution times, stalled work and workload by project and by person."
+      },
+      "members": {
+        "title": "Organizations and roles",
+        "description": "Create organizations, invite your teammates and choose who administers each one."
+      }
+    },
+    "mcp": {
+      "badge": "MCP server",
+      "title": "Connect your AI assistant to your board",
+      "description": "Tickr includes a Model Context Protocol server. Connect ChatGPT, Claude or any compatible client and work with your issues from the conversation.",
+      "points": {
+        "oauth": "Sign in with OAuth 2.1. No token to copy.",
+        "clients": "Works with dynamic client registration and Client ID Metadata Documents (CIMD).",
+        "permissions": "Every call follows your role and your project permissions.",
+        "confirm": "Writes ask for confirmation before changing anything."
+      },
+      "toolsTitle": "What the assistant can do",
+      "tools": {
+        "read": "Read projects, issues, search, history, comments, subtasks and metrics.",
+        "write": "Create issues, add comments and change status after you confirm.",
+        "prompt": "Resources and prompts to open a project or draft a reply to an issue."
+      },
+      "endpointLabel": "MCP endpoint",
+      "endpointValue": "/mcp",
+      "preview": {
+        "title": "AI assistant",
+        "prompt": "Create a bug in TICK for the GitHub redirect failure and assign it to Ana.",
+        "step1": "Reading project TICK",
+        "step2": "Asking you to confirm the new issue",
+        "step3": "TICK-42 created",
+        "confirmed": "Confirmed",
+        "result": "Bug · High priority · Assigned to Ana"
       }
     },
     "preview": {
@@ -44,7 +84,7 @@
       }
     },
     "steps": {
-      "title": "Three steps to a working board",
+      "title": "From sign-in to your first sprint",
       "description": "Setup takes a few minutes.",
       "signIn": {
         "title": "Sign in with GitHub",
@@ -54,17 +94,22 @@
         "title": "Create a project",
         "description": "Give the project a name and a short key for its issues."
       },
-      "plan": {
-        "title": "Plan and ship",
-        "description": "Add issues, move them on the board and follow the metrics."
+      "invite": {
+        "title": "Invite your team",
+        "description": "Add members to the organization and choose which projects each one can access."
+      },
+      "assistant": {
+        "title": "Connect your assistant",
+        "description": "Add the MCP endpoint to your AI client and approve access in one click."
       }
     },
     "cta": {
       "title": "Put your team's work in one place",
-      "description": "Start with your GitHub account and invite your teammates from the dashboard.",
+      "description": "Start with your GitHub account, invite your teammates and connect your AI assistant.",
       "action": "Continue with GitHub",
       "points": {
         "work": "Projects, issues and sprints",
+        "mcp": "MCP for AI assistants",
         "github": "GitHub sign-in",
         "free": "Free to start"
       }
