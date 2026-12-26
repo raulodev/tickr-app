@@ -137,7 +137,11 @@
       "welcome": "Welcome back, {name}"
     },
     "metrics": {
+      "title": "Metrics overview",
       "subtitle": "Summary of the last {days} days.",
+      "kpi": {
+        "total": "Total issues"
+      },
       "loading": "Loading metrics...",
       "error": "Could not load the metrics. Please try again.",
       "retry": "Try again",
