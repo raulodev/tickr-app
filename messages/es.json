@@ -5,27 +5,66 @@
       "dashboard": "Panel"
     },
     "hero": {
-      "badge": "Seguimiento de issues sin ruido",
+      "badge": "Seguimiento de issues con un servidor MCP para tu asistente de IA",
       "title": "Todo el trabajo de tu equipo en un solo lugar",
-      "description": "Tickr reúne proyectos, issues y personas para que todos sepan qué hacer a continuación.",
+      "description": "Tickr reúne proyectos, issues y personas, con un servidor MCP para tu asistente de IA, para que todos sepan qué hacer a continuación.",
       "signIn": "Continuar con GitHub",
       "dashboard": "Abrir el panel",
       "note": "Empieza gratis. Inicia sesión con tu cuenta de GitHub."
     },
     "features": {
       "title": "Pensado para equipos pequeños",
-      "description": "Todo lo necesario para planificar el trabajo y mantenerlo en marcha.",
+      "description": "Planifica el trabajo, sigue su avance y mantén el acceso bajo control.",
       "projects": {
         "title": "Proyectos con clave",
         "description": "Agrupa los issues por proyecto y asigna a cada uno una clave corta que facilite las referencias."
       },
-      "members": {
-        "title": "Organizaciones y roles",
-        "description": "Invita a tu equipo a una organización y elige quién la administra."
+      "access": {
+        "title": "Permisos por proyecto",
+        "description": "Los administradores ven todos los proyectos. Los miembros solo ven los proyectos que tienen asignados."
       },
       "issues": {
         "title": "Issues en contexto",
-        "description": "Consulta cuánto trabajo tiene cada proyecto antes de decidir dónde invertir el día."
+        "description": "Sigue el estado, la prioridad, las etiquetas, el responsable, los comentarios, las subtareas y el historial completo de cada issue."
+      },
+      "boards": {
+        "title": "Tableros ágiles y sprints",
+        "description": "Planifica sprints, mueve tarjetas entre columnas, tira del backlog y vigila el límite de trabajo en curso."
+      },
+      "metrics": {
+        "title": "Métricas que responden preguntas",
+        "description": "Consulta el flujo de issues, tiempos de resolución, trabajo estancado y carga por proyecto y por persona."
+      },
+      "members": {
+        "title": "Organizaciones y roles",
+        "description": "Crea organizaciones, invita a tu equipo y elige quién administra cada una."
+      }
+    },
+    "mcp": {
+      "badge": "Servidor MCP",
+      "title": "Conecta tu asistente de IA a tu tablero",
+      "description": "Tickr incluye un servidor Model Context Protocol. Conecta ChatGPT, Claude o cualquier cliente compatible y trabaja con tus issues desde la conversación.",
+      "points": {
+        "oauth": "Inicia sesión con OAuth 2.1. Sin copiar tokens.",
+        "clients": "Funciona con registro dinámico de clientes y con Client ID Metadata Documents (CIMD).",
+        "permissions": "Cada llamada respeta tu rol y tus permisos de proyecto.",
+        "confirm": "Las escrituras piden confirmación antes de cambiar nada."
+      },
+      "toolsTitle": "Qué puede hacer el asistente",
+      "tools": {
+        "read": "Leer proyectos, issues, búsqueda, historial, comentarios, subtareas y métricas.",
+        "write": "Crear issues, añadir comentarios y cambiar estados después de que confirmes.",
+        "prompt": "Recursos y prompts para abrir un proyecto o redactar una respuesta a un issue."
+      },
+      "endpointLabel": "Endpoint MCP",
+      "preview": {
+        "title": "Asistente de IA",
+        "prompt": "Crea un bug en TICK para el fallo de redirección de GitHub y asígnalo a Ana.",
+        "step1": "Leyendo el proyecto TICK",
+        "step2": "Pidiendo tu confirmación para el nuevo issue",
+        "step3": "TICK-42 creado",
+        "confirmed": "Confirmado",
+        "result": "Error · Prioridad alta · Asignado a Ana"
       }
     },
     "preview": {
@@ -44,7 +83,7 @@
       }
     },
     "steps": {
-      "title": "Tres pasos para un tablero en marcha",
+      "title": "Del inicio de sesión a tu primer sprint",
       "description": "La configuración tarda unos minutos.",
       "signIn": {
         "title": "Inicia sesión con GitHub",
@@ -54,17 +93,22 @@
         "title": "Crea un proyecto",
         "description": "Dale un nombre y una clave corta para sus issues."
       },
-      "plan": {
-        "title": "Planifica y entrega",
-        "description": "Añade issues, muévelos en el tablero y sigue las métricas."
+      "invite": {
+        "title": "Invita a tu equipo",
+        "description": "Agrega miembros a la organización y elige a qué proyectos puede acceder cada uno."
+      },
+      "assistant": {
+        "title": "Conecta tu asistente",
+        "description": "Añade el endpoint MCP a tu cliente de IA y aprueba el acceso con un clic."
       }
     },
     "cta": {
       "title": "Todo el trabajo de tu equipo en un solo lugar",
-      "description": "Empieza con tu cuenta de GitHub e invita a tu equipo desde el panel.",
+      "description": "Empieza con tu cuenta de GitHub, invita a tu equipo y conecta tu asistente de IA.",
       "action": "Continuar con GitHub",
       "points": {
         "work": "Proyectos, issues y sprints",
+        "mcp": "MCP para asistentes de IA",
         "github": "Acceso con GitHub",
         "free": "Empieza gratis"
       }

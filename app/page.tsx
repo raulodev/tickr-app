@@ -2,11 +2,16 @@
 
 import {
   ArrowRight,
+  Bot,
   Building2,
+  ChartColumn,
   Check,
   CircleDot,
   FolderKanban,
   LayoutDashboard,
+  ShieldCheck,
+  Sparkles,
+  SquareKanban,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,13 +32,22 @@ import {
 
 const FEATURES = [
   { key: "projects", icon: FolderKanban },
-  { key: "members", icon: Building2 },
+  { key: "access", icon: ShieldCheck },
   { key: "issues", icon: CircleDot },
+  { key: "boards", icon: SquareKanban },
+  { key: "metrics", icon: ChartColumn },
+  { key: "members", icon: Building2 },
 ] as const;
 
-const STEPS = ["signIn", "project", "plan"] as const;
+const MCP_POINTS = ["oauth", "clients", "permissions", "confirm"] as const;
 
-const POINTS = ["work", "github", "free"] as const;
+const MCP_TOOLS = ["read", "write", "prompt"] as const;
+
+const MCP_ENDPOINT = `${(process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "")}/mcp`;
+
+const STEPS = ["signIn", "project", "invite", "assistant"] as const;
+
+const POINTS = ["work", "mcp", "github", "free"] as const;
 
 const ISSUES = [
   { key: "login", column: "todo", code: "TICK-24" },
@@ -109,6 +123,49 @@ function BoardPreview() {
             </div>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+function McpPreview() {
+  const t = useTranslations("landing.mcp.preview");
+
+  return (
+    <div className="rounded-2xl bg-card/70 p-1.5 shadow-2xl ring-1 ring-foreground/10 backdrop-blur">
+      <div className="flex items-center gap-2 border-b border-border/60 px-3 py-2">
+        <Bot className="size-3.5 text-muted-foreground" aria-hidden />
+        <span className="text-xs text-muted-foreground">{t("title")}</span>
+      </div>
+
+      <div className="space-y-3 p-3 sm:p-4">
+        <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-xs text-primary-foreground sm:text-sm">
+          {t("prompt")}
+        </p>
+
+        <ul className="space-y-2 text-xs text-muted-foreground sm:text-sm">
+          <li className="flex items-center gap-2">
+            <Check className="size-3.5 shrink-0 text-emerald-500" aria-hidden />
+            <span>{t("step1")}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="size-3.5 shrink-0 text-emerald-500" aria-hidden />
+            <span>{t("step2")}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="size-3.5 shrink-0 text-emerald-500" aria-hidden />
+            <span className="font-mono text-foreground">{t("step3")}</span>
+          </li>
+        </ul>
+
+        <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-background px-3 py-2">
+          <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            {t("confirmed")}
+          </span>
+          <span className="truncate text-xs text-muted-foreground">
+            {t("result")}
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -213,7 +270,7 @@ export default function Home() {
             <p className="text-muted-foreground">{t("features.description")}</p>
           </div>
 
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ key, icon: Icon }) => (
               <li key={key}>
                 <Card className="h-full transition duration-200 hover:-translate-y-0.5 hover:ring-foreground/20">
@@ -234,33 +291,87 @@ export default function Home() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 py-20">
-        <div className="mb-10 max-w-xl space-y-2">
-          <h2 className="font-heading text-2xl font-medium sm:text-3xl">
-            {t("steps.title")}
-          </h2>
-          <p className="text-muted-foreground">{t("steps.description")}</p>
-        </div>
-
-        <ol className="grid gap-6 md:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <li key={step} className="relative flex gap-4">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full border font-mono text-sm text-muted-foreground">
-                {String(index + 1).padStart(2, "0")}
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
+                <Sparkles className="size-3.5" aria-hidden />
+                {t("mcp.badge")}
               </span>
-              <div className="space-y-1">
-                <h3 className="font-heading text-base font-medium">
-                  {t(`steps.${step}.title`)}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {t(`steps.${step}.description`)}
-                </p>
+              <h2 className="font-heading text-2xl font-medium text-balance sm:text-3xl">
+                {t("mcp.title")}
+              </h2>
+              <p className="text-muted-foreground">{t("mcp.description")}</p>
+            </div>
+
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {MCP_POINTS.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-sm">
+                  <Check
+                    className="mt-0.5 size-4 shrink-0 text-emerald-500"
+                    aria-hidden
+                  />
+                  <span>{t(`mcp.points.${point}`)}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="space-y-3 rounded-xl border bg-muted/30 p-4">
+              <h3 className="text-sm font-medium">{t("mcp.toolsTitle")}</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {MCP_TOOLS.map((tool) => (
+                  <li key={tool} className="flex items-start gap-2">
+                    <span
+                      className="mt-1.5 size-1 shrink-0 rounded-full bg-muted-foreground/50"
+                      aria-hidden
+                    />
+                    <span>{t(`mcp.tools.${tool}`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
+                <span>{t("mcp.endpointLabel")}</span>
+                <code className="rounded bg-background px-2 py-0.5 font-mono text-foreground ring-1 ring-foreground/10">
+                  {MCP_ENDPOINT}
+                </code>
               </div>
-            </li>
-          ))}
-        </ol>
+            </div>
+          </div>
+
+          <McpPreview />
+        </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-6 pb-20">
+      <section className="border-y bg-muted/30">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20">
+          <div className="mb-10 max-w-xl space-y-2">
+            <h2 className="font-heading text-2xl font-medium sm:text-3xl">
+              {t("steps.title")}
+            </h2>
+            <p className="text-muted-foreground">{t("steps.description")}</p>
+          </div>
+
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((step, index) => (
+              <li key={step} className="relative flex gap-4">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border font-mono text-sm text-muted-foreground">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="space-y-1">
+                  <h3 className="font-heading text-base font-medium">
+                    {t(`steps.${step}.title`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {t(`steps.${step}.description`)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 py-20">
         <div className="flex flex-col items-center gap-6 rounded-2xl border bg-muted/30 px-6 py-14 text-center">
           <div className="space-y-3">
             <h2 className="font-heading text-2xl font-medium text-balance sm:text-3xl">
