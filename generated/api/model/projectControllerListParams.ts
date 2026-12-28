@@ -8,4 +8,6 @@
 export type ProjectControllerListParams = {
   page: number;
   limit: number;
+  /** Include archived projects in the list */
+  includeArchived?: boolean;
 };

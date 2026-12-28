@@ -12,6 +12,8 @@ export interface ProjectResponseDto {
   key: string;
   /** @nullable */
   readme?: string | null;
+  /** @nullable */
+  archivedAt?: string | null;
   createdAt: string;
   issueCounter: number;
 }
