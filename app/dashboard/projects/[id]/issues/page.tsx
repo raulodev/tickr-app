@@ -9,6 +9,7 @@ import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { IssueDialog } from "@/features/issues/issue-dialog";
 import { ListIssues } from "@/features/issues/list-issues";
+import { ProjectReadme } from "@/features/projects/project-readme";
 import { useProjectControllerFindOne } from "@/generated/api";
 
 export default function ProjectIssues() {
@@ -16,6 +17,7 @@ export default function ProjectIssues() {
   const t = useTranslations("issues");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { data: project } = useProjectControllerFindOne(id);
+
 
   return (
     <div className="space-y-4">
@@ -46,6 +48,8 @@ export default function ProjectIssues() {
           </Button>
         </div>
       </div>
+
+      {project && <ProjectReadme projectId={id} readme={project.readme} />}
 
       <Suspense
         fallback={<p className="text-muted-foreground">{t("loading")}</p>}

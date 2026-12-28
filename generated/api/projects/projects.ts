@@ -28,8 +28,10 @@ import type {
   CreateProjectDto,
   ProjectControllerListParams,
   ProjectListResponseDto,
+  ProjectReadmeResponseDto,
   ProjectResponseDto,
-  UpdateProjectDto
+  UpdateProjectDto,
+  UpdateProjectReadmeDto
 } from '../model';
 
 import { customInstance } from '../../../lib/api/axios-instance';
@@ -409,4 +411,211 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getProjectControllerRemoveMutationOptions(options), queryClient);
+    }
+    export const projectControllerFindReadme = (
+    id: string,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<ProjectReadmeResponseDto>(
+      {url: `/api/projects/${id}/readme`, method: 'GET', signal
+    },
+      options);
+    }
+
+
+
+
+export const getProjectControllerFindReadmeQueryKey = (id: string,) => {
+    return [
+    `/api/projects/${id}/readme`
+    ] as const;
+    }
+
+
+export const getProjectControllerFindReadmeQueryOptions = <TData = Awaited<ReturnType<typeof projectControllerFindReadme>>, TError = ErrorType<ApiErrorResponseDto>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectControllerFindReadme>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getProjectControllerFindReadmeQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof projectControllerFindReadme>>> = ({ signal }) => projectControllerFindReadme(id, requestOptions, signal);
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof projectControllerFindReadme>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ProjectControllerFindReadmeQueryResult = NonNullable<Awaited<ReturnType<typeof projectControllerFindReadme>>>
+export type ProjectControllerFindReadmeQueryError = ErrorType<ApiErrorResponseDto>
+
+
+export function useProjectControllerFindReadme<TData = Awaited<ReturnType<typeof projectControllerFindReadme>>, TError = ErrorType<ApiErrorResponseDto>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectControllerFindReadme>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof projectControllerFindReadme>>,
+          TError,
+          Awaited<ReturnType<typeof projectControllerFindReadme>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useProjectControllerFindReadme<TData = Awaited<ReturnType<typeof projectControllerFindReadme>>, TError = ErrorType<ApiErrorResponseDto>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectControllerFindReadme>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof projectControllerFindReadme>>,
+          TError,
+          Awaited<ReturnType<typeof projectControllerFindReadme>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useProjectControllerFindReadme<TData = Awaited<ReturnType<typeof projectControllerFindReadme>>, TError = ErrorType<ApiErrorResponseDto>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectControllerFindReadme>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useProjectControllerFindReadme<TData = Awaited<ReturnType<typeof projectControllerFindReadme>>, TError = ErrorType<ApiErrorResponseDto>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectControllerFindReadme>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getProjectControllerFindReadmeQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const projectControllerUpdateReadme = (
+    id: string,
+    updateProjectReadmeDto: UpdateProjectReadmeDto,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<ProjectReadmeResponseDto>(
+      {url: `/api/projects/${id}/readme`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: updateProjectReadmeDto, signal
+    },
+      options);
+    }
+
+
+
+
+export const getProjectControllerUpdateReadmeMutationKey = () => ['projectControllerUpdateReadme'] as const;
+
+export const getProjectControllerUpdateReadmeMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerUpdateReadme>>, TError,ProjectControllerUpdateReadmeMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof projectControllerUpdateReadme>>, TError,ProjectControllerUpdateReadmeMutationVariables, TContext> => {
+
+const mutationKey = getProjectControllerUpdateReadmeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof projectControllerUpdateReadme>>, ProjectControllerUpdateReadmeMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  projectControllerUpdateReadme(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProjectControllerUpdateReadmeMutationResult = NonNullable<Awaited<ReturnType<typeof projectControllerUpdateReadme>>>
+    export type ProjectControllerUpdateReadmeMutationBody = UpdateProjectReadmeDto
+    export type ProjectControllerUpdateReadmeMutationError = ErrorType<ApiErrorResponseDto>
+    export type ProjectControllerUpdateReadmeMutationVariables = {id: string;data: UpdateProjectReadmeDto}
+
+    export const useProjectControllerUpdateReadme = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerUpdateReadme>>, TError,ProjectControllerUpdateReadmeMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof projectControllerUpdateReadme>>,
+        TError,
+        ProjectControllerUpdateReadmeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProjectControllerUpdateReadmeMutationOptions(options), queryClient);
+    }
+    export const projectControllerRemoveReadme = (
+    id: string,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<void>(
+      {url: `/api/projects/${id}/readme`, method: 'DELETE', signal
+    },
+      options);
+    }
+
+
+
+
+export const getProjectControllerRemoveReadmeMutationKey = () => ['projectControllerRemoveReadme'] as const;
+
+export const getProjectControllerRemoveReadmeMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerRemoveReadme>>, TError,ProjectControllerRemoveReadmeMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof projectControllerRemoveReadme>>, TError,ProjectControllerRemoveReadmeMutationVariables, TContext> => {
+
+const mutationKey = getProjectControllerRemoveReadmeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof projectControllerRemoveReadme>>, ProjectControllerRemoveReadmeMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  projectControllerRemoveReadme(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProjectControllerRemoveReadmeMutationResult = NonNullable<Awaited<ReturnType<typeof projectControllerRemoveReadme>>>
+
+    export type ProjectControllerRemoveReadmeMutationError = ErrorType<ApiErrorResponseDto>
+    export type ProjectControllerRemoveReadmeMutationVariables = {id: string}
+
+    export const useProjectControllerRemoveReadme = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerRemoveReadme>>, TError,ProjectControllerRemoveReadmeMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof projectControllerRemoveReadme>>,
+        TError,
+        ProjectControllerRemoveReadmeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProjectControllerRemoveReadmeMutationOptions(options), queryClient);
     }
