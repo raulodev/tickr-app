@@ -10,6 +10,8 @@ export interface ProjectResponseDto {
   tenantId: string;
   name: string;
   key: string;
+  /** @nullable */
+  readme?: string | null;
   createdAt: string;
   issueCounter: number;
 }

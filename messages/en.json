@@ -234,6 +234,32 @@
       "action": "Delete project",
       "success": "Project deleted",
       "failed": "Could not delete the project. Please try again."
+    },
+    "readme": {
+      "label": "README.md",
+      "empty": "No project note yet",
+      "emptyHint": "Add a note to describe the project. It shows above the issues.",
+      "add": "Add note",
+      "edit": "Edit note",
+      "remove": "Delete note",
+      "dialog": {
+        "createTitle": "Add project note",
+        "editTitle": "Edit project note",
+        "description": "Write the note in Markdown. It renders like a README above the issues.",
+        "cancel": "Cancel",
+        "save": "Save note",
+        "created": "Note added",
+        "updated": "Note updated",
+        "failed": "Could not save the note. Please try again."
+      },
+      "delete": {
+        "title": "Delete note",
+        "description": "The project note will be permanently deleted. This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete",
+        "success": "Note deleted",
+        "failed": "Could not delete the note. Please try again."
+      }
     }
   },
   "issues": {

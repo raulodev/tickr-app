@@ -234,6 +234,32 @@
       "action": "Eliminar proyecto",
       "success": "Proyecto eliminado",
       "failed": "No se pudo eliminar el proyecto. Inténtalo de nuevo."
+    },
+    "readme": {
+      "label": "README.md",
+      "empty": "Todavía no hay una nota del proyecto",
+      "emptyHint": "Añade una nota para describir el proyecto. Se muestra encima de los issues.",
+      "add": "Añadir nota",
+      "edit": "Editar nota",
+      "remove": "Eliminar nota",
+      "dialog": {
+        "createTitle": "Añadir nota del proyecto",
+        "editTitle": "Editar nota del proyecto",
+        "description": "Escribe la nota en Markdown. Se muestra como un README encima de los issues.",
+        "cancel": "Cancelar",
+        "save": "Guardar nota",
+        "created": "Nota añadida",
+        "updated": "Nota actualizada",
+        "failed": "No se pudo guardar la nota. Inténtalo de nuevo."
+      },
+      "delete": {
+        "title": "Eliminar nota",
+        "description": "La nota del proyecto se eliminará de forma permanente. Esta acción no se puede deshacer.",
+        "cancel": "Cancelar",
+        "confirm": "Eliminar",
+        "success": "Nota eliminada",
+        "failed": "No se pudo eliminar la nota. Inténtalo de nuevo."
+      }
     }
   },
   "issues": {
