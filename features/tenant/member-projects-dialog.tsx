@@ -51,7 +51,8 @@ export function MemberProjectsDialog({
   const [override, setOverride] = useState<string[] | null>(null);
   const { data: projects, isPending: isLoadingProjects } =
     useProjectControllerList(
-      { page: 1, limit: ALL_PROJECTS_LIMIT },
+      // Project access is managed for every project, archived ones included.
+      { page: 1, limit: ALL_PROJECTS_LIMIT, includeArchived: true },
       { query: { enabled: open } },
     );
   const {
@@ -161,6 +162,11 @@ export function MemberProjectsDialog({
                         disabled={isSaving}
                       />
                       <span className="font-medium">{project.name}</span>
+                      {project.archivedAt && (
+                        <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                          {t("archived")}
+                        </span>
+                      )}
                       <span className="ml-auto font-mono text-xs text-muted-foreground">
                         {project.key}
                       </span>

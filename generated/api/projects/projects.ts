@@ -412,6 +412,124 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getProjectControllerRemoveMutationOptions(options), queryClient);
     }
+    export const projectControllerArchive = (
+    id: string,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<ProjectResponseDto>(
+      {url: `/api/projects/${id}/archive`, method: 'POST', signal
+    },
+      options);
+    }
+
+
+
+
+export const getProjectControllerArchiveMutationKey = () => ['projectControllerArchive'] as const;
+
+export const getProjectControllerArchiveMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerArchive>>, TError,ProjectControllerArchiveMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof projectControllerArchive>>, TError,ProjectControllerArchiveMutationVariables, TContext> => {
+
+const mutationKey = getProjectControllerArchiveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof projectControllerArchive>>, ProjectControllerArchiveMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  projectControllerArchive(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProjectControllerArchiveMutationResult = NonNullable<Awaited<ReturnType<typeof projectControllerArchive>>>
+
+    export type ProjectControllerArchiveMutationError = ErrorType<ApiErrorResponseDto>
+    export type ProjectControllerArchiveMutationVariables = {id: string}
+
+    export const useProjectControllerArchive = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerArchive>>, TError,ProjectControllerArchiveMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof projectControllerArchive>>,
+        TError,
+        ProjectControllerArchiveMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProjectControllerArchiveMutationOptions(options), queryClient);
+    }
+    export const projectControllerUnarchive = (
+    id: string,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<ProjectResponseDto>(
+      {url: `/api/projects/${id}/archive`, method: 'DELETE', signal
+    },
+      options);
+    }
+
+
+
+
+export const getProjectControllerUnarchiveMutationKey = () => ['projectControllerUnarchive'] as const;
+
+export const getProjectControllerUnarchiveMutationOptions = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerUnarchive>>, TError,ProjectControllerUnarchiveMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof projectControllerUnarchive>>, TError,ProjectControllerUnarchiveMutationVariables, TContext> => {
+
+const mutationKey = getProjectControllerUnarchiveMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof projectControllerUnarchive>>, ProjectControllerUnarchiveMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  projectControllerUnarchive(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProjectControllerUnarchiveMutationResult = NonNullable<Awaited<ReturnType<typeof projectControllerUnarchive>>>
+
+    export type ProjectControllerUnarchiveMutationError = ErrorType<ApiErrorResponseDto>
+    export type ProjectControllerUnarchiveMutationVariables = {id: string}
+
+    export const useProjectControllerUnarchive = <TError = ErrorType<ApiErrorResponseDto>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectControllerUnarchive>>, TError,ProjectControllerUnarchiveMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof projectControllerUnarchive>>,
+        TError,
+        ProjectControllerUnarchiveMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProjectControllerUnarchiveMutationOptions(options), queryClient);
+    }
     export const projectControllerFindReadme = (
     id: string,
  options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
